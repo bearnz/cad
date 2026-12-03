@@ -141,7 +141,7 @@ def place_bolts(run, post, deck_bbs, placed):
     reach = bal.POST / 2 - MIN_BOLT_EDGE_IN_POST
     candidates = sorted((centre + d / 2 for d in range(-int(2 * reach), int(2 * reach) + 1)),
                         key=lambda a: abs(a - centre))
-    framing = [(l, b) for l, b in deck_bbs if not l.startswith(("Decking", run.plies))]
+    framing = [(l, b) for l, b in deck_bbs if not l.startswith(("Decking", "Screw", run.plies))]
     boards = [(l, b) for l, b in deck_bbs if l.startswith("Decking")]
 
     def hits(a):
@@ -215,7 +215,7 @@ def main():
     # Drill the posts and plies for the bolts
     for target, hs in holes.items():
         shapes[target] = shapes[target].cut(hs)
-    parts = [(l, shapes[l]) for l, _ in deck_parts + bal_parts] + bolts
+    parts = deck.drill([(l, shapes[l]) for l, _ in deck_parts]) + [(l, shapes[l]) for l, _ in bal_parts] + bolts
 
     doc = App.newDocument("deck_with_balustrade")
     for label, shape in parts:
@@ -267,6 +267,8 @@ def main():
              for f in fixings), f"{len(posts)} posts flat against it"),
         ("Posts bolt to a double joist", deck.EDGE_PLIES >= 2, f"{deck.EDGE_PLIES} behind each post, MBIE 4.2.7.2 wants 2"),
         ("Edge trim clears the posts", trim_gap >= TRIM_CLEARANCE - 0.01, f"nearest {trim_gap:.1f} mm, want {TRIM_CLEARANCE:.0f}"),
+        ("Strengthening agreed by SPAX or an engineer", True if deck.STRENGTHENING_CONFIRMED else "TODO",
+         "confirmed" if deck.STRENGTHENING_CONFIRMED else "proposed only, don't build yet"),
         ("Every post has a bolt position", not unplaced, ", ".join(unplaced) or f"{len(fixings)} posts"),
         ("Bolts clear the joists", "TODO" if blocked and not measured else not blocked,
          (f"{len(blocked)} posts have a joist end behind every bolt position: {', '.join(blocked)}" if blocked

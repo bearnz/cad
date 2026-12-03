@@ -27,13 +27,12 @@ plus 2 mm each side (`TRIM_CLEARANCE`, a placeholder). The build prints where
 each cut starts and ends, measured from the outside corner of the framing. Add
 30 mm to measure from the outside corner of the trim. Between cuts, each length
 of trim left needs its own fixings, including the short piece at the corner.
-Don't cut until the edge joists are sorted out (below).
+Don't cut until the strengthening is confirmed (below). On the long edge the
+trim comes off and goes back over the new joist.
 
 With a double joist the bolts go through 186 mm: the post, two 45 mm plies and
 two washers. With a nut and two threads showing, that's **M12 x 210** bolts, 20
-of them. The build prints M12 x 160 for now, for the single joist that's there:
-**don't buy bolts to that length**, because the edges need strengthening first.
-The length is rounded up to 10 mm; check what the merchant stocks. Use Type 304
+of them. **Don't buy them yet**: the second joist isn't confirmed. The length is rounded up to 10 mm; check what the merchant stocks. Use Type 304
 stainless in treated timber (4.2.7, see the balustrade README).
 
 The nut and inside washer need room on the deck side of the framing.
@@ -64,18 +63,20 @@ nothing else overlaps.
 
 ## Where it stands
 
-**The edges are single joists.** 4.2.7.2 wants each post bolted to a double
-joist. Both outer joists turned out to be one 45 mm timber, so the build fails
-on "Posts bolt to a double joist" and exits 1. The doubled timber reported
-earlier is a bearer under the joists, 400 mm in from the long edge, and the
-posts don't reach it. How to strengthen the edges isn't decided.
+**The second joists are proposed, not confirmed.** Both edges are a single
+45 mm joist today. The [deck](../deck/) model adds a second one to each, tied in
+with screws and nogs. The check "Strengthening agreed by SPAX or an engineer"
+prints TODO until `STRENGTHENING_CONFIRMED` is set in `deck/build.py`. A TODO
+doesn't fail the build, so **a passing build isn't a go-ahead to build**.
 
-**The joists don't block any bolts.** With the measured joists, all ten posts
-have a bolt position at their centre. Moving every joist 10 mm either way, the
-accuracy of the measurements, doesn't change that for the long run's posts.
-With a double joist on both edges the two corner posts' bolts move 8 mm and
-12 mm off-centre, away from the corner, because both runs' nuts meet in the
-inside corner of the framing.
+**Everything fits.** All ten posts have a bolt position. Eight are at the post's
+centre. The two corner posts' bolts move 8 mm and 12 mm off-centre, away from
+the corner, because both runs' nuts meet in the inside corner of the framing.
+Moving every joist 10 mm either way, the accuracy of the measurements, still
+passes.
+
+The posts are fixed with MBIE's two M12 bolts. SPAX's sheet uses four 10x200
+screws per post instead, which isn't modelled. Ask which to use.
 
 ## Not checked yet
 

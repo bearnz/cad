@@ -25,7 +25,7 @@ import Part
 
 # --- Deck (measured) -------------------------------------------------------
 LONG_RUN = 5204.0  # balustrade length along the long edge, from the corner
-SHORT_RUN = 1794.0  # balustrade length along the short edge, from the corner to the steps
+SHORT_RUN = 1839.0  # along the short edge, from the corner to the steps: 1794 measured, plus the new 45 mm joist (deck/build.py)
 DECK_HEIGHT = 960.0  # deck surface above ground at the highest point
 
 # --- Rules: NZ F4/AS1 3rd edition, amendment 2 (effective 1 January 2017) --
