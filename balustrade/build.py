@@ -24,8 +24,8 @@ import FreeCAD as App
 import Part
 
 # --- Deck (measured) -------------------------------------------------------
-LONG_RUN = 5200.0  # balustrade length along the long edge, from the corner
-SHORT_RUN = 1800.0  # balustrade length along the short edge, from the corner to the steps
+LONG_RUN = 5204.0  # balustrade length along the long edge, from the corner
+SHORT_RUN = 1794.0  # balustrade length along the short edge, from the corner to the steps
 DECK_HEIGHT = 960.0  # deck surface above ground at the highest point
 
 # --- Rules: NZ F4/AS1 3rd edition, amendment 2 (effective 1 January 2017) --
@@ -52,9 +52,9 @@ PALING_FACE = "inside"  # "inside": deck side, so the rails are not footholds; o
 # MBIE "Barrier guide and updates": 90x90 posts at 1000 mm centres maximum.
 MAX_POST_SPACING = 1000.0
 # Post length below the deck surface. MBIE Figure 4.8 has the post's bottom
-# flush with the bottom of the joist it bolts to: here 19 mm decking on 190 mm
+# flush with the bottom of the joist it bolts to: here 30 mm decking on 195 mm
 # joists (deck/build.py).
-POST_BELOW_DECK = 209.0
+POST_BELOW_DECK = 225.0
 BOTTOM_GAP = 50.0  # deck surface to underside of the bottom rail
 GAP_MARGIN = 5.0  # design paling gaps this much under MAX_OPENING; 5 for a more open look
 # Each corner post's distance back from the deck corner along its own joist.

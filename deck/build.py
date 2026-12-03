@@ -28,12 +28,16 @@ import Part
 LENGTH = 6000.0  # long edge, along X (about 6 m)
 WIDTH = 3000.0  # short edge, along Y (about 3 m)
 DECK_HEIGHT = 960.0  # deck surface above the ground at the highest point
-# The joists run along the short edge (Y), 190x45. The two balustraded edges
-# have doubled framing: a double boundary joist along the long edge (y = 0)
-# and a double edge joist along the short edge (x = 0).
-JOIST_D, JOIST_T = 190.0, 45.0  # depth, thickness
-EDGE_PLIES = 2  # joists side by side on the two balustraded edges
-DECKING_W, DECKING_T = 90.0, 19.0  # hardwood boards, running along X across the joists
+# The joists run along the short edge (Y). Each balustraded edge has a single
+# outer joist: a boundary joist along the long edge (y = 0) and an edge joist
+# along the short edge (x = 0). The only doubled timber is a bearer under the
+# joists, 95 mm thick, its near side 400 mm in from the long edge (not modelled).
+JOIST_D, JOIST_T = 195.0, 45.0  # depth, thickness
+EDGE_PLIES = 1  # joists side by side on the two balustraded edges
+DECKING_W, DECKING_T = 90.0, 30.0  # hardwood boards along X; thickness approximate, width a placeholder
+# Centre of each joist between the edge joists, as x from the corner. The side
+# nearest the corner is every 400 mm, give or take 10 mm.
+JOIST_CENTRES = [400.0 * i + JOIST_T / 2 for i in range(1, 15)]
 # Edge trim on the two balustraded edges: it stands 30 mm out from the outside
 # face of the outer joist and runs 90 mm down from the deck surface, in front
 # of the joist. Modelled as one solid piece per edge; what it's made of isn't
@@ -41,10 +45,6 @@ DECKING_W, DECKING_T = 90.0, 19.0  # hardwood boards, running along X across the
 TRIM_T, TRIM_H = 30.0, 90.0
 
 # --- Not measured yet: placeholders ----------------------------------------
-# Centre of each joist between the edge joists, as x from the corner. None
-# spaces them evenly at MAX_JOIST_SPACING or less. Measure these: where the
-# joist ends meet the long edge decides where the long run's bolts can go.
-JOIST_CENTRES = None
 MAX_JOIST_SPACING = 450.0
 DECKING_GAP = 4.0  # between boards
 
@@ -52,7 +52,7 @@ OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "out")
 
 JOIST_TOP = -DECKING_T
 JOIST_BOTTOM = JOIST_TOP - JOIST_D
-EDGE_T = EDGE_PLIES * JOIST_T  # thickness of the doubled framing on the balustraded edges
+EDGE_T = EDGE_PLIES * JOIST_T  # thickness of the outer framing on the balustraded edges
 
 
 def box(x0, x1, y0, y1, z0, z1):
@@ -64,10 +64,10 @@ def box(x0, x1, y0, y1, z0, z1):
 
 
 def joist_centres():
-    """x of each joist between the double edge joist and the far edge joist."""
+    """x of each joist between the two edge joists."""
     if JOIST_CENTRES is not None:
         return list(JOIST_CENTRES)
-    first = EDGE_T - JOIST_T / 2  # inner ply of the double edge joist
+    first = EDGE_T - JOIST_T / 2  # inner ply of the edge joist
     last = LENGTH - JOIST_T / 2  # far edge joist
     bays = math.ceil((last - first) / MAX_JOIST_SPACING)
     return [first + (last - first) * i / bays for i in range(1, bays)]
@@ -122,7 +122,7 @@ def checks(parts):
         ("Joist spacing", widest <= MAX_JOIST_SPACING + 0.01, f"widest {widest:.0f} mm centres, max {MAX_JOIST_SPACING:.0f}"),
         ("Decking covers the deck", abs(max(s.BoundBox.YMax for s in boards) - WIDTH) < 0.01,
          f"{len(boards)} boards, the last ripped to {last:.0f} mm"),
-        ("Doubled balustrade edges", EDGE_PLIES >= 2, f"{EDGE_PLIES} x {JOIST_T:.0f} mm = {EDGE_T:.0f} mm behind the posts"),
+        ("Doubled balustrade edges", EDGE_PLIES >= 2, f"{EDGE_PLIES} x {JOIST_T:.0f} mm = {EDGE_T:.0f} mm behind the posts, MBIE 4.2.7 wants 2"),
     ]
 
 

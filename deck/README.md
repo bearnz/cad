@@ -14,13 +14,14 @@ short edge along +Y, and z = 0 is the deck surface.
 |---|---|---|
 | Size | 6000 x 3000 mm | About 6 m x 3 m, reported |
 | Height | Deck surface 960 mm above the ground at its highest | Reported |
-| Joists | 190x45, running along the short edge | Reported |
-| Long edge (y = 0) | Double **boundary joist**, across the joist ends | Reported doubled |
-| Short edge (x = 0) | Double **edge joist**, parallel to the joists | Reported doubled |
+| Joists | 195x45, running along the short edge | Measured |
+| Long edge (y = 0) | **Single** 45 mm **boundary joist**, across the joist ends | Checked; first reported doubled |
+| Short edge (x = 0) | **Single** 45 mm **edge joist**, parallel to the joists | Checked; first reported doubled |
 | Far edges | Single boundary and edge joists | Not checked |
-| Decking | 90x19 hardwood, running along the long edge, flush with the outside of the framing | Reported hardwood; size and gap are placeholders |
+| Decking | 90x30 hardwood, running along the long edge, flush with the outside of the framing | Reported hardwood, about 30 mm thick; width and gap are placeholders |
 | Edge trim | Stands 30 mm out from the outer joist and runs 90 mm down from the deck surface, on both balustraded edges | Size measured; the length along each edge is assumed to be all of it |
-| Joist positions | Evenly spaced at 450 mm centres at most (422 mm) | **Placeholder** |
+| Joist positions | The side nearest the corner is every 400 mm from the corner | Measured, give or take 10 mm |
+| Bearer (not modelled) | Doubled, 95 mm thick, under the joists along the long edge, its near side 400 mm in from that edge | Measured |
 
 The joist names follow MBIE's *Guidance on Barrier Design*, 1.2: a boundary
 joist runs across the outer ends of the joists, and an edge joist is the
@@ -39,15 +40,13 @@ From the repo root:
 
 Writes `out/deck.FCStd`, `out/deck.step` and `out/deck_cut_list.csv`. It prints
 the joist centres, the cut list and the checks (joist spacing, decking cover,
-doubled edges).
+doubled edges). It exits 1 for now, because the balustraded edges aren't
+doubled: see [deck_with_balustrade](../deck_with_balustrade/).
 
 ## To measure
 
-- **Joist centres along the long edge**, from the corner: set
-  `JOIST_CENTRES` to the list. These decide where the long run's post bolts
-  can go (see [deck_with_balustrade](../deck_with_balustrade/)).
-- **Blocking** between the short edge's double edge joist and the next joist.
+- **Blocking** between the short edge's edge joist and the next joist.
   The model has none. Any there could get in the way of the short run's nuts.
-- **The decking**: board width and thickness, and the gap.
+- **The decking**: board width, the gap, and the thickness to the millimetre.
 - **The edge trim**: what it's made of, how it's fixed, and whether anything
   sits between it and the joist. It's modelled as one solid piece per edge.

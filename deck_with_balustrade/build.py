@@ -10,7 +10,7 @@ out/deck_with_balustrade.FCStd, .step and _fixings.csv, prints each post's
 bolt positions and the checks, and exits 1 if any check fails. A check that
 depends on joist positions nobody has measured yet prints TODO, not FAIL.
 
-Each post gets two M12 through-bolts, through the post and the doubled framing
+Each post gets two M12 through-bolts, through the post and the outer framing
 behind it, as in MBIE's Guidance on Barrier Design (March 2012), Figure 4.8.
 The nut and inside washer need room on the deck side of the framing, so each
 bolt pair sits as near the middle of its post as it can while clearing the
@@ -58,7 +58,7 @@ CLEARANCE = 2.0  # least gap between a bolt's inside hardware and other joists o
 TRIM_CLEARANCE = 2.0  # gap each side of a post where the deck's edge trim is cut away
 
 OUT_DIR = os.path.join(ROOT, "out")
-JOINT_T = deck.EDGE_T  # thickness of the doubled framing the bolts pass through
+JOINT_T = deck.EDGE_T  # thickness of the outer framing the bolts pass through
 BOLT_Z = (deck.JOIST_TOP - BOLT_EDGE_IN_JOIST, deck.JOIST_BOTTOM + BOLT_EDGE_IN_JOIST)
 GRIP = bal.POST + JOINT_T + 2 * WASHER_T
 BOLT_LEN = math.ceil((GRIP + NUT_H + BOLT_TAIL) / 10) * 10
@@ -262,9 +262,10 @@ def main():
          f"long {bal.LONG_RUN:.0f} of {deck.LENGTH:.0f} mm, short {bal.SHORT_RUN:.0f} of {deck.WIDTH:.0f} mm"),
         ("Posts flush with the joist bottom", all(abs(p.BoundBox.ZMin - deck.JOIST_BOTTOM) < 0.01 for p in posts),
          f"post bottoms at {deck.JOIST_BOTTOM:.0f} mm (MBIE Figure 4.8)"),
-        ("Posts bear on the doubled framing",
+        ("Posts bear on the outer joist",
          all(shapes[f["post"]].distToShape(shapes[("Boundary" if f["post"].startswith("Long") else "Edge") + "_Ply0"])[0] < 0.01
-             for f in fixings), f"{len(posts)} posts against the outside ply"),
+             for f in fixings), f"{len(posts)} posts flat against it"),
+        ("Posts bolt to a double joist", deck.EDGE_PLIES >= 2, f"{deck.EDGE_PLIES} behind each post, MBIE 4.2.7.2 wants 2"),
         ("Edge trim clears the posts", trim_gap >= TRIM_CLEARANCE - 0.01, f"nearest {trim_gap:.1f} mm, want {TRIM_CLEARANCE:.0f}"),
         ("Every post has a bolt position", not unplaced, ", ".join(unplaced) or f"{len(fixings)} posts"),
         ("Bolts clear the joists", "TODO" if blocked and not measured else not blocked,
