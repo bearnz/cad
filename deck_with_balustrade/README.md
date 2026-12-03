@@ -13,10 +13,12 @@ Figure 4.8:
   bolts**: through the post and both plies, with a 50x50x3 washer under the
   head and the nut. Heads and nuts aren't countersunk.
 - One bolt is 25 mm below the top of the joist and the other 25 mm above its
-  bottom. On these 195 mm joists, under 30 mm decking, that puts them 55 mm and
-  200 mm below the deck surface, 145 mm apart. The decking thickness is
-  approximate, so mark the bolts from the joist, not the deck surface.
-- The post's bottom is flush with the bottom of the joist.
+  bottom. On the new 190 mm joists, under 30 mm decking, that puts them 55 mm and
+  195 mm below the deck surface, 140 mm apart. The decking thickness is
+  approximate, so mark the bolts from the top of the joist, not the deck
+  surface.
+- The post's bottom is flush with the bottom of the new joist. On the short
+  edge the post sits against the old joist, which measures 5 mm deeper.
 - The deck under it follows NZS 3604:2011 section 7.4, and the post is
   positioned as in its Figure 7.10(c).
 

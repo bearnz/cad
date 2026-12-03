@@ -59,7 +59,7 @@ TRIM_CLEARANCE = 2.0  # gap each side of a post where the deck's edge trim is cu
 
 OUT_DIR = os.path.join(ROOT, "out")
 JOINT_T = deck.EDGE_T  # thickness of the outer framing the bolts pass through
-BOLT_Z = (deck.JOIST_TOP - BOLT_EDGE_IN_JOIST, deck.JOIST_BOTTOM + BOLT_EDGE_IN_JOIST)
+BOLT_Z = (deck.JOIST_TOP - BOLT_EDGE_IN_JOIST, deck.NEW_BOTTOM + BOLT_EDGE_IN_JOIST)
 GRIP = bal.POST + JOINT_T + 2 * WASHER_T
 BOLT_LEN = math.ceil((GRIP + NUT_H + BOLT_TAIL) / 10) * 10
 
@@ -260,8 +260,8 @@ def main():
     results = [
         ("Runs fit the deck", bal.LONG_RUN <= deck.LENGTH and bal.SHORT_RUN <= deck.WIDTH,
          f"long {bal.LONG_RUN:.0f} of {deck.LENGTH:.0f} mm, short {bal.SHORT_RUN:.0f} of {deck.WIDTH:.0f} mm"),
-        ("Posts flush with the joist bottom", all(abs(p.BoundBox.ZMin - deck.JOIST_BOTTOM) < 0.01 for p in posts),
-         f"post bottoms at {deck.JOIST_BOTTOM:.0f} mm (MBIE Figure 4.8)"),
+        ("Posts flush with the new joist's bottom", all(abs(p.BoundBox.ZMin - deck.NEW_BOTTOM) < 0.01 for p in posts),
+         f"post bottoms at {deck.NEW_BOTTOM:.0f} mm (MBIE Figure 4.8)"),
         ("Posts bear on the outer joist",
          all(shapes[f["post"]].distToShape(shapes[("Boundary" if f["post"].startswith("Long") else "Edge") + "_Ply0"])[0] < 0.01
              for f in fixings), f"{len(posts)} posts flat against it"),

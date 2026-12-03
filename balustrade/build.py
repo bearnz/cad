@@ -52,9 +52,9 @@ PALING_FACE = "inside"  # "inside": deck side, so the rails are not footholds; o
 # MBIE "Barrier guide and updates": 90x90 posts at 1000 mm centres maximum.
 MAX_POST_SPACING = 1000.0
 # Post length below the deck surface. MBIE Figure 4.8 has the post's bottom
-# flush with the bottom of the joist it bolts to: here 30 mm decking on 195 mm
-# joists (deck/build.py).
-POST_BELOW_DECK = 225.0
+# flush with the bottom of the joist it bolts to: here 30 mm decking on the new
+# 190 mm joists (deck/build.py).
+POST_BELOW_DECK = 220.0
 BOTTOM_GAP = 50.0  # deck surface to underside of the bottom rail
 GAP_MARGIN = 5.0  # design paling gaps this much under MAX_OPENING; 5 for a more open look
 # Each corner post's distance back from the deck corner along its own joist.

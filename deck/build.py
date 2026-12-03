@@ -37,7 +37,7 @@ DECK_HEIGHT = 960.0  # deck surface above the ground at the highest point
 # existing outer joist: a boundary joist along the long edge and an edge joist
 # along the short edge. The only doubled timber is a bearer under the
 # joists, 95 mm thick, its near side 400 mm in from the long edge (not modelled).
-JOIST_D, JOIST_T = 195.0, 45.0  # depth, thickness
+JOIST_D, JOIST_T = 195.0, 45.0  # existing joists' depth and thickness, as measured (about 15 years old)
 EDGE_PLIES = 2  # joists side by side on the balustraded edges: one existing, one new
 DECKING_W, DECKING_T = 90.0, 30.0  # hardwood boards along X; thickness approximate, width a placeholder
 # Centre of each joist between the edge joists, as x from the corner. The side
@@ -54,9 +54,12 @@ TRIM_T, TRIM_H = 30.0, 90.0
 # plies into each joist end and nog, 20 mm from the joist's top and bottom, at
 # 15 degrees towards its middle. Nogs also get 2 from the next joist's far side.
 SCREW_D, SCREW_LEN, SCREW_EDGE, SCREW_ANGLE = 10.0, 200.0, 20.0, 15.0
-# Placeholders: the new timber matches the existing joists' size; the long
-# edge's new joist stops at the far side of the joist just past the balustrade's
-# end (the fence there may be in the way); nog spacing, which SPAX doesn't label.
+# The new timber is the standard 190x45 rather than the old joists' aged size,
+# with its top level with theirs. Screws and bolts are set from its depth.
+NEW_D = 190.0
+# Placeholders: the long edge's new joist stops at the far side of the joist just
+# past the balustrade's end (the fence there may be in the way); nog spacing,
+# which SPAX doesn't label.
 NEW_LONG_END = JOIST_CENTRES[12] + JOIST_T / 2
 NOG_CENTRES = [400.0 * i for i in range(1, 6)]  # as y from the corner
 STRENGTHENING_CONFIRMED = False  # True once SPAX or an engineer has agreed it
@@ -69,6 +72,7 @@ OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "out")
 
 JOIST_TOP = -DECKING_T
 JOIST_BOTTOM = JOIST_TOP - JOIST_D
+NEW_BOTTOM = JOIST_TOP - NEW_D
 WIDTH = OLD_WIDTH + JOIST_T  # with the new long-edge joist outside the old one
 EDGE_T = EDGE_PLIES * JOIST_T  # thickness of the outer framing on the balustraded edges
 
@@ -101,13 +105,13 @@ def framing():
     y_in, y_out = EDGE_T, WIDTH - JOIST_T  # between the boundary joists
     # Ply 0 is the outside one. New: the long edge's outside ply and the short
     # edge's inside ply (see NEW).
-    for p, end in enumerate((NEW_LONG_END, LENGTH)):
-        parts.append((f"Boundary_Ply{p}", box(0, end, p * JOIST_T, (p + 1) * JOIST_T, JOIST_BOTTOM, JOIST_TOP)))
-    for p in range(EDGE_PLIES):
-        parts.append((f"Edge_Ply{p}", box(p * JOIST_T, (p + 1) * JOIST_T, y_in, y_out, JOIST_BOTTOM, JOIST_TOP)))
+    for p, (end, bottom) in enumerate(((NEW_LONG_END, NEW_BOTTOM), (LENGTH, JOIST_BOTTOM))):
+        parts.append((f"Boundary_Ply{p}", box(0, end, p * JOIST_T, (p + 1) * JOIST_T, bottom, JOIST_TOP)))
+    for p, bottom in enumerate((JOIST_BOTTOM, NEW_BOTTOM)):
+        parts.append((f"Edge_Ply{p}", box(p * JOIST_T, (p + 1) * JOIST_T, y_in, y_out, bottom, JOIST_TOP)))
     for i, y in enumerate(NOG_CENTRES):
         parts.append((f"Nog{i}", box(EDGE_T, joist_centres()[0] - JOIST_T / 2, y - JOIST_T / 2, y + JOIST_T / 2,
-                                     JOIST_BOTTOM, JOIST_TOP)))
+                                     NEW_BOTTOM, JOIST_TOP)))
     parts.append(("FarBoundary_Joist", box(0, LENGTH, y_out, WIDTH, JOIST_BOTTOM, JOIST_TOP)))
     parts.append(("FarEdge_Joist", box(LENGTH - JOIST_T, LENGTH, y_in, y_out, JOIST_BOTTOM, JOIST_TOP)))
     for i, c in enumerate(joist_centres()):
@@ -126,7 +130,7 @@ def screw(x, y, z, dx, dy, up):
 
 def screws():
     """The screws that tie the doubled edges to the joist ends and the nogs."""
-    heights = (("Top", JOIST_TOP - SCREW_EDGE, -1), ("Bottom", JOIST_BOTTOM + SCREW_EDGE, 1))
+    heights = (("Top", JOIST_TOP - SCREW_EDGE, -1), ("Bottom", NEW_BOTTOM + SCREW_EDGE, 1))
     parts = []
     ends = [("Edge", EDGE_T - JOIST_T / 2)] + [(f"Joist{i}", c) for i, c in enumerate(joist_centres()) if c < NEW_LONG_END]
     for name, c in ends:
@@ -200,13 +204,13 @@ def checks(parts):
 
 def cut_list(parts):
     """Rows of (member, section, length, qty), grouped by member and length."""
-    joist = f"{JOIST_D:.0f}x{JOIST_T:.0f}"
+    old, new = f"{JOIST_D:.0f}x{JOIST_T:.0f}", f"{NEW_D:.0f}x{JOIST_T:.0f}"
     sections = {"Decking": f"{DECKING_W:.0f}x{DECKING_T:.0f}", "Trim": f"{TRIM_H:.0f}x{TRIM_T:.0f}",
-                "Filler": f"{JOIST_T:.0f}x{DECKING_T:.0f}", "Screw": f"10x{SCREW_LEN:.0f}", "Nog": joist}
+                "Filler": f"{JOIST_T:.0f}x{DECKING_T:.0f}", "Screw": f"10x{SCREW_LEN:.0f}", "Nog": new}
     counts = {}
     for label, shape in parts:
         member = next((m for m in sections if label.startswith(m)), "Joist")
-        section = sections.get(member, joist)
+        section = sections.get(member, new if label in NEW else old)
         if label in NEW or member in ("Nog", "Filler", "Screw"):
             member = "New " + member.lower()
         bb = shape.BoundBox

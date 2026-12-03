@@ -14,7 +14,7 @@ short edge along +Y, and z = 0 is the deck surface.
 |---|---|---|
 | Size | 6000 x 3000 mm, or 3045 with the new long-edge joist | About 6 m x 3 m, reported |
 | Height | Deck surface 960 mm above the ground at its highest | Reported |
-| Joists | 195x45, running along the short edge | Measured |
+| Joists | 195x45, running along the short edge | Measured. About 15 years old; probably 190x45 when new (Josh's view, not checked) |
 | Long edge (y = 45) | **Single** 45 mm **boundary joist**, across the joist ends | Checked; first reported doubled |
 | Short edge (x = 0) | **Single** 45 mm **edge joist**, parallel to the joists | Checked; first reported doubled |
 | Far edges | Single boundary and edge joists | Not checked |
@@ -38,6 +38,10 @@ The model adapts SPAX's [Timber Construction Application Sheet No. 4](https://ww
 joist to the joist ends and to nogs. SPAX's sheet doesn't cover adding to an
 existing deck.
 
+The new joists and nogs are standard 190x45, not the old joists' measured size.
+Their tops are level with the old joists' tops, so their bottoms are 5 mm
+higher.
+
 | New part | Where |
 |---|---|
 | Long-edge joist, 5245 mm | Outside the existing boundary joist, so the trim moves out 45 mm |
@@ -51,11 +55,10 @@ Confirm with SPAX or an engineer before building, then set
 
 - whether the existing joist can be one of the pair, and whether the new one can
   go inside it on the short edge;
-- 195 mm joists (SPAX lists 190 and 240) at 400 mm, give or take 10 (SPAX says
+- the old joists, which measure 195 mm deep (SPAX lists 190 and 240), at 400 mm, give or take 10 (SPAX says
   400 at most), of unknown grade (SPAX says SG8);
 - the joists running 400 mm past the bearer, with the barrier's load at the end;
-- nog spacing, and the new timber's size. The model uses 195x45; with 190x45,
-  the bolts and the post bottoms need checking again.
+- nog spacing.
 
 Also check on site: whether the fence is in the way of the new long-edge joist,
 which runs 41 mm past the end of the balustrade, and whether the new short-edge
