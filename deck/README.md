@@ -21,13 +21,14 @@ short edge along +Y, and z = 0 is the deck surface.
 | Decking | 90x30 hardwood, running along the long edge, flush with the outside of the existing framing | Reported hardwood, about 30 mm thick; width and gap are placeholders |
 | Edge trim | Stands 30 mm out from the outer joist and runs 90 mm down from the deck surface, on both balustraded edges | Size measured; the length along each edge is assumed to be all of it |
 | Joist positions | The side nearest the corner is every 400 mm from the corner | Measured, give or take 10 mm |
-| Bearer (not modelled) | Doubled, 95 mm thick, under the joists along the long edge, its near side 400 mm in from that (existing) edge | Measured |
+| Bearer | Doubled, 95 mm thick, under the joists along the long edge, its near side 400 mm in from that (existing) edge | Measured, except the depth: 190 mm is a placeholder. Drawn as one solid piece the full length |
 
 The joist names follow MBIE's *Guidance on Barrier Design*, 1.2: a boundary
 joist runs across the outer ends of the joists, and an edge joist is the
 outermost joist, parallel to the others.
 
-The model leaves out the bearers, piles and steps, and joins in the boards.
+The model leaves out any other bearers, the piles and steps, and joins in the
+boards.
 None of them touch the balustrade fixings.
 
 ## Strengthening the edges (proposed, not confirmed)
@@ -72,14 +73,22 @@ From the repo root:
 & "C:\Program Files\FreeCAD 1.1\bin\FreeCADCmd.exe" deck/build.py
 ```
 
-Writes `out/deck.FCStd`, `out/deck.step` and `out/deck_cut_list.csv`. It prints
-the joist centres, the cut list and the checks (screws into each joist, joist
-spacing, decking cover, doubled edges).
+Writes to `out/`:
+
+- `deck_existing.FCStd` and `.step`: the deck as it is now, with nothing
+  proposed, no screw holes, and the trim against the old joist;
+- `deck.FCStd` and `.step`: the same deck with the proposed strengthening;
+- `deck_cut_list.csv`: every part in `deck.FCStd`.
+
+It prints the joist centres, the cut list and the checks (screws into each
+joist, joist spacing, decking cover, doubled edges, and the existing deck's size
+and overlaps).
 
 ## To measure
 
 - **Blocking** between the short edge's edge joist and the next joist.
   The model has none. Any there could get in the way of the short run's nuts.
 - **The decking**: board width, the gap, and the thickness to the millimetre.
+- **The bearer**: its depth.
 - **The edge trim**: what it's made of, how it's fixed, and whether anything
   sits between it and the joist. It's modelled as one solid piece per edge.
