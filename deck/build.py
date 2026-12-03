@@ -26,10 +26,12 @@ import csv
 import math
 import os
 import sys
-import zipfile
 
 import FreeCAD as App
 import Part
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from save_model import save
 
 # --- Deck (measured or reported by Josh) -----------------------------------
 LENGTH = 6000.0  # long edge, along X (about 6 m)
@@ -253,34 +255,11 @@ def cut_list(parts):
     return sorted((m, s, l, q) for (m, s, l), q in counts.items())
 
 
-def show_on_opening(path, names):
-    """Mark every part visible. FreeCADCmd saves no display settings, and without
-    them FreeCAD opens the file with every part hidden."""
-    views = "".join(f'<ViewProvider name="{n}" expanded="0"><Properties Count="1" TransientCount="0">'
-                    '<Property name="Visibility" type="App::PropertyBool"><Bool value="true"/></Property>'
-                    "</Properties></ViewProvider>" for n in names)
-    with zipfile.ZipFile(path, "a", zipfile.ZIP_DEFLATED) as z:
-        z.writestr("GuiDocument.xml", "<?xml version='1.0' encoding='utf-8'?><Document SchemaVersion=\"1\">"
-                   f'<ViewProviderData Count="{len(names)}">{views}</ViewProviderData><Camera settings=""/></Document>')
-
-
-def save(name, parts):
-    doc = App.newDocument(name)
-    for label, shape in parts:
-        doc.addObject("Part::Feature", label).Shape = shape
-    doc.recompute()
-    path = os.path.join(OUT_DIR, f"{name}.FCStd")
-    doc.saveAs(path)
-    show_on_opening(path, [o.Name for o in doc.Objects])
-    Part.export(doc.Objects, os.path.join(OUT_DIR, f"{name}.step"))
-    App.closeDocument(doc.Name)
-
-
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     parts, existing = deck_parts(), existing_parts()
-    save("deck", drill(parts))
-    save("deck_existing", existing)
+    save(OUT_DIR, "deck", drill(parts))
+    save(OUT_DIR, "deck_existing", existing)
 
     rows = cut_list(parts)
     with open(os.path.join(OUT_DIR, "deck_cut_list.csv"), "w", newline="") as f:

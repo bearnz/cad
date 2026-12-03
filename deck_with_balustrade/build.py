@@ -30,6 +30,8 @@ import FreeCAD as App
 import Part
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+sys.path.insert(0, ROOT)
+from save_model import save
 
 
 def load(name, path):
@@ -217,13 +219,7 @@ def main():
         shapes[target] = shapes[target].cut(hs)
     parts = deck.drill([(l, shapes[l]) for l, _ in deck_parts]) + [(l, shapes[l]) for l, _ in bal_parts] + bolts
 
-    doc = App.newDocument("deck_with_balustrade")
-    for label, shape in parts:
-        doc.addObject("Part::Feature", label).Shape = shape
-    doc.recompute()
-    doc.saveAs(os.path.join(OUT_DIR, "deck_with_balustrade.FCStd"))
-    Part.export(doc.Objects, os.path.join(OUT_DIR, "deck_with_balustrade.step"))
-    App.closeDocument(doc.Name)
+    save(OUT_DIR, "deck_with_balustrade", parts)
 
     with open(os.path.join(OUT_DIR, "deck_with_balustrade_fixings.csv"), "w", newline="") as f:
         w = csv.writer(f)

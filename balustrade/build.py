@@ -23,6 +23,9 @@ import sys
 import FreeCAD as App
 import Part
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from save_model import save
+
 # --- Deck (measured) -------------------------------------------------------
 LONG_RUN = 5204.0  # balustrade length along the long edge, from the corner
 SHORT_RUN = 1839.0  # along the short edge, from the corner to the steps: 1794 measured, plus the new 45 mm joist (deck/build.py)
@@ -259,13 +262,7 @@ def build_variant(name, joint, block, offset):
     """Build, save and export one variant. Returns (parts, bays, cut list rows)."""
     parts, bays = design_parts(joint, block, offset)
 
-    doc = App.newDocument(name)
-    for label, shape in parts:
-        doc.addObject("Part::Feature", label).Shape = shape
-    doc.recompute()
-    doc.saveAs(os.path.join(OUT_DIR, f"{name}.FCStd"))
-    Part.export(doc.Objects, os.path.join(OUT_DIR, f"{name}.step"))
-    App.closeDocument(doc.Name)
+    save(OUT_DIR, name, parts)
 
     rows = cut_list(parts, joint)
     with open(os.path.join(OUT_DIR, f"{name}_cut_list.csv"), "w", newline="") as f:
