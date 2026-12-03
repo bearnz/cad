@@ -19,6 +19,15 @@ Figure 4.8:
 - The deck under it follows NZS 3604:2011 section 7.4, and the post is
   positioned as in its Figure 7.10(c).
 
+**Edge trim.** The deck's trim stands 30 mm out from the outer joist, where
+the posts go. Cut it away at each post, right back to the joist face, so the
+post sits flat on the joist as in Figure 4.8. Each cut is 94 mm wide: the post
+plus 2 mm each side (`TRIM_CLEARANCE`, a placeholder). The build prints where
+each cut starts and ends, measured from the outside corner of the framing. Add
+30 mm to measure from the outside corner of the trim. Between cuts, each length
+of trim left needs its own fixings, including the short piece at the corner.
+Don't cut until the joists are measured, because a post may have to move.
+
 The bolts go through 186 mm: the post, two 45 mm plies and two washers. With
 a nut and two threads showing, that's **M12 x 210** bolts, 20 of them. The
 length is rounded up to 10 mm; check what the merchant stocks. Use Type 304
@@ -45,9 +54,9 @@ From the repo root:
 ```
 
 Writes `out/deck_with_balustrade.FCStd`, `.step` and `_fixings.csv`, the last
-with each post's bolt position. It prints the same table and the checks: the
+with each post's bolt position and trim cut. It prints the same table and the checks: the
 runs fit the deck, the posts are flush with the joist bottom and bear on the
-framing, every post has a bolt position, the bolts clear the joists, and
+framing, the trim clears the posts, every post has a bolt position, the bolts clear the joists, and
 nothing else overlaps.
 
 ## Where it stands

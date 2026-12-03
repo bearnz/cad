@@ -15,6 +15,9 @@ behind it, as in MBIE's Guidance on Barrier Design (March 2012), Figure 4.8.
 The nut and inside washer need room on the deck side of the framing, so each
 bolt pair sits as near the middle of its post as it can while clearing the
 joists and the other bolts.
+
+The deck's edge trim is cut away at each post, so the post sits flat against
+the outside joist.
 """
 
 import csv
@@ -52,6 +55,7 @@ HEAD_H, NUT_H, NUT_DIA = 7.5, 10.8, 21.0  # M12 hex head and nut, approximate, f
 BOLT_TAIL = 2 * 1.75  # thread left past the nut: two pitches of M12 coarse
 MIN_BOLT_EDGE_IN_POST = 30.0  # closest a bolt centre may come to the side of its post
 CLEARANCE = 2.0  # least gap between a bolt's inside hardware and other joists or bolts
+TRIM_CLEARANCE = 2.0  # gap each side of a post where the deck's edge trim is cut away
 
 OUT_DIR = os.path.join(ROOT, "out")
 JOINT_T = deck.EDGE_T  # thickness of the doubled framing the bolts pass through
@@ -197,6 +201,17 @@ def main():
                 for target in [label] + [l for l, _ in deck_parts if l.startswith(run.plies)]:
                     holes.setdefault(target, []).append(hole)
 
+    # Cut the edge trim away at each post, back to the joist face
+    for run in (Run(True), Run(False)):
+        cuts = []
+        for fx in fixings:
+            if fx["post"].startswith(run.tag):
+                bb = shapes[fx["post"]].BoundBox
+                p0 = bb.XMin if run.along_x else bb.YMin
+                fx["trim_cut"] = (p0 - TRIM_CLEARANCE, p0 + bal.POST + TRIM_CLEARANCE)
+                cuts.append(run.box(*fx["trim_cut"], -deck.TRIM_T, 0, -deck.TRIM_H, 0))
+        shapes[f"Trim_{run.tag}"] = shapes[f"Trim_{run.tag}"].cut(cuts)
+
     # Drill the posts and plies for the bolts
     for target, hs in holes.items():
         shapes[target] = shapes[target].cut(hs)
@@ -212,11 +227,13 @@ def main():
 
     with open(os.path.join(OUT_DIR, "deck_with_balustrade_fixings.csv"), "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["post", "bolt_centre_along_run_mm", "off_post_centre_mm", "bolt_heights_mm", "blocked_by"])
+        w.writerow(["post", "bolt_centre_along_run_mm", "off_post_centre_mm", "bolt_heights_mm", "blocked_by",
+                    "trim_cut_from_mm", "trim_cut_to_mm"])
         for fx in fixings:
             w.writerow([fx["post"], "" if fx["a"] is None else f"{fx['a']:.0f}",
                         "" if fx["offset"] is None else f"{fx['offset']:+.0f}",
-                        " / ".join(f"{z:.0f}" for z in BOLT_Z), " ".join(fx["blocked"])])
+                        " / ".join(f"{z:.0f}" for z in BOLT_Z), " ".join(fx["blocked"]),
+                        *(f"{t:.0f}" for t in fx["trim_cut"])])
 
     print(f"Joist centres: {'measured' if measured else 'PLACEHOLDER, not measured'}")
     print(f"Bolts: {2 * len([f for f in fixings if f['a'] is not None])} x M12 x {BOLT_LEN} "
@@ -230,7 +247,13 @@ def main():
         note = f"  blocked by {', '.join(fx['blocked'])}" if fx["blocked"] else ""
         print(f"  {fx['post']:12} {fx['a']:7.0f} mm  ({fx['offset']:+.0f}){note}")
 
+    print("Edge trim cuts (along the run, from the outside corner of the framing, not of the trim):")
+    for fx in fixings:
+        print(f"  {fx['post']:12} {fx['trim_cut'][0]:7.0f} to {fx['trim_cut'][1]:.0f} mm")
+
     posts = [shapes[f["post"]] for f in fixings]
+    trims = [shapes["Trim_Long"], shapes["Trim_Short"]]
+    trim_gap = min(p.distToShape(t)[0] for p in posts for t in trims)
     blocked = [f["post"] for f in fixings if f["blocked"]]
     unplaced = [f["post"] for f in fixings if f["a"] is None]
     clashes = overlaps(parts, allowed)
@@ -242,6 +265,7 @@ def main():
         ("Posts bear on the doubled framing",
          all(shapes[f["post"]].distToShape(shapes[("Boundary" if f["post"].startswith("Long") else "Edge") + "_Ply0"])[0] < 0.01
              for f in fixings), f"{len(posts)} posts against the outside ply"),
+        ("Edge trim clears the posts", trim_gap >= TRIM_CLEARANCE - 0.01, f"nearest {trim_gap:.1f} mm, want {TRIM_CLEARANCE:.0f}"),
         ("Every post has a bolt position", not unplaced, ", ".join(unplaced) or f"{len(fixings)} posts"),
         ("Bolts clear the joists", "TODO" if blocked and not measured else not blocked,
          (f"{len(blocked)} posts have a joist end behind every bolt position: {', '.join(blocked)}" if blocked

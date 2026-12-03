@@ -34,6 +34,11 @@ DECK_HEIGHT = 960.0  # deck surface above the ground at the highest point
 JOIST_D, JOIST_T = 190.0, 45.0  # depth, thickness
 EDGE_PLIES = 2  # joists side by side on the two balustraded edges
 DECKING_W, DECKING_T = 90.0, 19.0  # hardwood boards, running along X across the joists
+# Edge trim on the two balustraded edges: it stands 30 mm out from the outside
+# face of the outer joist and runs 90 mm down from the deck surface, in front
+# of the joist. Modelled as one solid piece per edge; what it's made of isn't
+# recorded, and neither is how far along each edge it goes (here, all of it).
+TRIM_T, TRIM_H = 30.0, 90.0
 
 # --- Not measured yet: placeholders ----------------------------------------
 # Centre of each joist between the edge joists, as x from the corner. None
@@ -42,9 +47,6 @@ DECKING_W, DECKING_T = 90.0, 19.0  # hardwood boards, running along X across the
 JOIST_CENTRES = None
 MAX_JOIST_SPACING = 450.0
 DECKING_GAP = 4.0  # between boards
-# How far the boards run past the outside face of the framing on the two
-# balustraded edges. Above 0 they would have to be notched round the posts.
-DECKING_OVERHANG = 0.0
 
 OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "out")
 
@@ -89,18 +91,25 @@ def framing():
 def decking():
     """Boards along X from the long edge (y = 0) across to the far side. The
     last board is ripped to fit."""
-    parts, y, i = [], -DECKING_OVERHANG, 0
+    parts, y, i = [], 0.0, 0
     while y < WIDTH - 0.01:
         w = min(DECKING_W, WIDTH - y)
-        parts.append((f"Decking{i}", box(-DECKING_OVERHANG, LENGTH, y, y + w, JOIST_TOP, 0)))
+        parts.append((f"Decking{i}", box(0, LENGTH, y, y + w, JOIST_TOP, 0)))
         y += w + DECKING_GAP
         i += 1
     return parts
 
 
+def trim():
+    """Edge trim outside the framing on the two balustraded edges. The long
+    edge's piece runs through the corner."""
+    return [("Trim_Long", box(-TRIM_T, LENGTH, -TRIM_T, 0, -TRIM_H, 0)),
+            ("Trim_Short", box(-TRIM_T, 0, 0, WIDTH, -TRIM_H, 0))]
+
+
 def deck_parts():
     """All parts of the deck, as a list of (label, shape)."""
-    return framing() + decking()
+    return framing() + decking() + trim()
 
 
 def checks(parts):
@@ -119,10 +128,11 @@ def checks(parts):
 
 def cut_list(parts):
     """Rows of (member, section, length, qty), grouped by member and length."""
+    sections = {"Decking": f"{DECKING_W:.0f}x{DECKING_T:.0f}", "Trim": f"{TRIM_H:.0f}x{TRIM_T:.0f}"}
     counts = {}
     for label, shape in parts:
-        member = "Decking" if label.startswith("Decking") else "Joist"
-        section = f"{DECKING_W:.0f}x{DECKING_T:.0f}" if member == "Decking" else f"{JOIST_D:.0f}x{JOIST_T:.0f}"
+        member = next((m for m in sections if label.startswith(m)), "Joist")
+        section = sections.get(member, f"{JOIST_D:.0f}x{JOIST_T:.0f}")
         bb = shape.BoundBox
         key = (member, section, round(max(bb.XLength, bb.YLength)))
         counts[key] = counts.get(key, 0) + 1

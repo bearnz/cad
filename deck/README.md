@@ -18,7 +18,8 @@ short edge along +Y, and z = 0 is the deck surface.
 | Long edge (y = 0) | Double **boundary joist**, across the joist ends | Reported doubled |
 | Short edge (x = 0) | Double **edge joist**, parallel to the joists | Reported doubled |
 | Far edges | Single boundary and edge joists | Not checked |
-| Decking | 90x19 hardwood, running along the long edge, flush with the outside of the framing | Reported hardwood; size, gap and overhang are placeholders |
+| Decking | 90x19 hardwood, running along the long edge, flush with the outside of the framing | Reported hardwood; size and gap are placeholders |
+| Edge trim | Stands 30 mm out from the outer joist and runs 90 mm down from the deck surface, on both balustraded edges | Size measured; the length along each edge is assumed to be all of it |
 | Joist positions | Evenly spaced at 450 mm centres at most (422 mm) | **Placeholder** |
 
 The joist names follow MBIE's *Guidance on Barrier Design*, 1.2: a boundary
@@ -47,6 +48,6 @@ doubled edges).
   can go (see [deck_with_balustrade](../deck_with_balustrade/)).
 - **Blocking** between the short edge's double edge joist and the next joist.
   The model has none. Any there could get in the way of the short run's nuts.
-- **The decking**: board width and thickness, the gap, and whether the boards
-  overhang the framing (`DECKING_OVERHANG`). Boards that overhang would need
-  notching round the posts.
+- **The decking**: board width and thickness, and the gap.
+- **The edge trim**: what it's made of, how it's fixed, and whether anything
+  sits between it and the joist. It's modelled as one solid piece per edge.
