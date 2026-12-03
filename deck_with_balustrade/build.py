@@ -10,7 +10,7 @@ out/deck_with_balustrade.FCStd, .step and _fixings.csv, prints each post's
 bolt positions and the checks, and exits 1 if any check fails. A check that
 depends on joist positions nobody has measured yet prints TODO, not FAIL.
 
-Each post gets two M12 through-bolts, through the post and the doubled framing
+Each post gets two M12 through-bolts, through the post and the outer framing
 behind it, as in MBIE's Guidance on Barrier Design (March 2012), Figure 4.8.
 The nut and inside washer need room on the deck side of the framing, so each
 bolt pair sits as near the middle of its post as it can while clearing the
@@ -30,6 +30,8 @@ import FreeCAD as App
 import Part
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+sys.path.insert(0, ROOT)
+from save_model import save
 
 
 def load(name, path):
@@ -58,8 +60,8 @@ CLEARANCE = 2.0  # least gap between a bolt's inside hardware and other joists o
 TRIM_CLEARANCE = 2.0  # gap each side of a post where the deck's edge trim is cut away
 
 OUT_DIR = os.path.join(ROOT, "out")
-JOINT_T = deck.EDGE_T  # thickness of the doubled framing the bolts pass through
-BOLT_Z = (deck.JOIST_TOP - BOLT_EDGE_IN_JOIST, deck.JOIST_BOTTOM + BOLT_EDGE_IN_JOIST)
+JOINT_T = deck.EDGE_T  # thickness of the outer framing the bolts pass through
+BOLT_Z = (deck.JOIST_TOP - BOLT_EDGE_IN_JOIST, deck.NEW_BOTTOM + BOLT_EDGE_IN_JOIST)
 GRIP = bal.POST + JOINT_T + 2 * WASHER_T
 BOLT_LEN = math.ceil((GRIP + NUT_H + BOLT_TAIL) / 10) * 10
 
@@ -141,7 +143,7 @@ def place_bolts(run, post, deck_bbs, placed):
     reach = bal.POST / 2 - MIN_BOLT_EDGE_IN_POST
     candidates = sorted((centre + d / 2 for d in range(-int(2 * reach), int(2 * reach) + 1)),
                         key=lambda a: abs(a - centre))
-    framing = [(l, b) for l, b in deck_bbs if not l.startswith(("Decking", run.plies))]
+    framing = [(l, b) for l, b in deck_bbs if not l.startswith(("Decking", "Screw", run.plies))]
     boards = [(l, b) for l, b in deck_bbs if l.startswith("Decking")]
 
     def hits(a):
@@ -215,15 +217,9 @@ def main():
     # Drill the posts and plies for the bolts
     for target, hs in holes.items():
         shapes[target] = shapes[target].cut(hs)
-    parts = [(l, shapes[l]) for l, _ in deck_parts + bal_parts] + bolts
+    parts = deck.drill([(l, shapes[l]) for l, _ in deck_parts]) + [(l, shapes[l]) for l, _ in bal_parts] + bolts
 
-    doc = App.newDocument("deck_with_balustrade")
-    for label, shape in parts:
-        doc.addObject("Part::Feature", label).Shape = shape
-    doc.recompute()
-    doc.saveAs(os.path.join(OUT_DIR, "deck_with_balustrade.FCStd"))
-    Part.export(doc.Objects, os.path.join(OUT_DIR, "deck_with_balustrade.step"))
-    App.closeDocument(doc.Name)
+    save(OUT_DIR, "deck_with_balustrade", parts)
 
     with open(os.path.join(OUT_DIR, "deck_with_balustrade_fixings.csv"), "w", newline="") as f:
         w = csv.writer(f)
@@ -260,12 +256,15 @@ def main():
     results = [
         ("Runs fit the deck", bal.LONG_RUN <= deck.LENGTH and bal.SHORT_RUN <= deck.WIDTH,
          f"long {bal.LONG_RUN:.0f} of {deck.LENGTH:.0f} mm, short {bal.SHORT_RUN:.0f} of {deck.WIDTH:.0f} mm"),
-        ("Posts flush with the joist bottom", all(abs(p.BoundBox.ZMin - deck.JOIST_BOTTOM) < 0.01 for p in posts),
-         f"post bottoms at {deck.JOIST_BOTTOM:.0f} mm (MBIE Figure 4.8)"),
-        ("Posts bear on the doubled framing",
+        ("Posts flush with the new joist's bottom", all(abs(p.BoundBox.ZMin - deck.NEW_BOTTOM) < 0.01 for p in posts),
+         f"post bottoms at {deck.NEW_BOTTOM:.0f} mm (MBIE Figure 4.8)"),
+        ("Posts bear on the outer joist",
          all(shapes[f["post"]].distToShape(shapes[("Boundary" if f["post"].startswith("Long") else "Edge") + "_Ply0"])[0] < 0.01
-             for f in fixings), f"{len(posts)} posts against the outside ply"),
+             for f in fixings), f"{len(posts)} posts flat against it"),
+        ("Posts bolt to a double joist", deck.EDGE_PLIES >= 2, f"{deck.EDGE_PLIES} behind each post, MBIE 4.2.7.2 wants 2"),
         ("Edge trim clears the posts", trim_gap >= TRIM_CLEARANCE - 0.01, f"nearest {trim_gap:.1f} mm, want {TRIM_CLEARANCE:.0f}"),
+        ("Strengthening agreed by SPAX or an engineer", True if deck.STRENGTHENING_CONFIRMED else "TODO",
+         "confirmed" if deck.STRENGTHENING_CONFIRMED else "proposed only, don't build yet"),
         ("Every post has a bolt position", not unplaced, ", ".join(unplaced) or f"{len(fixings)} posts"),
         ("Bolts clear the joists", "TODO" if blocked and not measured else not blocked,
          (f"{len(blocked)} posts have a joist end behind every bolt position: {', '.join(blocked)}" if blocked

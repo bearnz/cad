@@ -3,9 +3,10 @@
 Timber balustrade along two edges of the deck (about 6 m x 3 m). The two runs
 meet at a right-angled outside corner:
 
-- **Long edge:** 5.2 m from the corner. The other 0.8 m of that edge already
+- **Long edge:** 5.204 m from the corner. The other 0.8 m of that edge already
   has a fence.
-- **Short edge:** 1.8 m from the corner, ending at the steps, which fill the
+- **Short edge:** 1.839 m from the corner (1.794 m measured, plus 45 mm for the
+  proposed new joist on the long edge), ending at the steps, which fill the
   other 1.2 m of that side and are already built.
 
 The deck surface is 0.96 m above the ground at its highest point, and the
@@ -74,7 +75,7 @@ page (confirmed current in February 2016):
 |---|---|
 | A house timber barrier following 4.2.7 meets the Building Code with no further engineering design, if the deck follows NZS 3604:2011 clause 7.4 and the 90x90 posts are at **1000 mm centres at most** | `MAX_POST_SPACING = 1000`, checked |
 | Posts 90x90, fixed to a **double** end joist or double boundary joist with **2 × M12 bolts** (50x50x3 washers, heads and nuts not countersunk), positioned as in NZS 3604 Figure 7.10(c) | Bolts and joists modelled in [deck_with_balustrade](../deck_with_balustrade/) |
-| Figure 4.8: the bolts 25 mm from the top and bottom of the joist, the post's bottom flush with the joist's, and the top of the bottom rail at most **150 mm** above the deck | `POST_BELOW_DECK = 209`; `MBIE_BOTTOM_RAIL_TOP_MAX`, checked |
+| Figure 4.8: the bolts 25 mm from the top and bottom of the joist, the post's bottom flush with the joist's, and the top of the bottom rail at most **150 mm** above the deck | `POST_BELOW_DECK = 220`; `MBIE_BOTTOM_RAIL_TOP_MAX`, checked |
 | NZS 3604 Figure 7.10(c) corrections: the 250 mm M12 coach screws aren't available, so use 200 mm and 240 mm M12 coach screws at 140 mm centres, as MBIE's page sets out | Not modelled |
 | Handrail 90x45, with 4 × 100x3.75 nails into the top of each post | 140x45 cap |
 | Top and bottom rails 90x45 between the posts, with 4 skewed 100x3.75 nails at each end, or fixed to a face of the posts | Between the posts |
@@ -113,22 +114,22 @@ and not a design check:
 | Item | Value |
 |---|---|
 | Barrier height | 1000 mm, top of cap above the deck surface |
-| Posts | 10 posts, 90x90, 1164 mm long: 209 mm below the deck surface, so the bottom is flush with the bottom of the 190 mm joists (MBIE Figure 4.8) |
+| Posts | 10 posts, 90x90, 1175 mm long: 220 mm below the deck surface, so the bottom is flush with the bottom of the new 190 mm joists (MBIE Figure 4.8) |
 | Gap margin | Gaps designed at least 5 mm under the 100 mm limit (`GAP_MARGIN`), for a more open look |
-| Corner | Each corner post 63.8 mm back from the deck corner; 90.2 mm diagonal opening between them |
-| Long run | 7 posts, 6 bays at 841 mm centres, 4 palings per bay, 90.2 mm gaps |
-| Short run | 3 posts, 2 bays at 823 mm centres, 4 palings per bay, 86.6 mm gaps |
+| Corner | Each corner post 64.0 mm back from the deck corner; 90.5 mm diagonal opening between them |
+| Long run | 7 posts, 6 bays at 842 mm centres, 4 palings per bay, 90.3 mm gaps |
+| Short run | 3 posts, 2 bays at 843 mm centres, 4 palings per bay, 90.5 mm gaps |
 | Rails | 90x45 on edge, behind the palings. The bottom rail is 50 mm above the deck, with its top at 140 mm; the top rail sits under the cap. |
 | Palings | 75x25, 905 mm long (from the underside of the bottom rail to the cap), 32 in total. About 60% of each bay is open. |
-| Cap | 140x45, 5315 mm and 1915 mm (to the long point), each with a 45° mitre at the corner end |
+| Cap | 140x45, 5319 mm and 1954 mm (to the long point), each with a 45° mitre at the corner end |
 | Corner block | 90x90x90 post offcut under the mitre, touching both corner posts and both caps (checked) |
 
 ## Not decided or not checked yet
 
 - **The deck framing.** 4.2.7's posts bolt to a **double** end or boundary
-  joist on a deck built to NZS 3604 clause 7.4. Both balustraded edges are
-  doubled. Where each post's bolts can go depends on the joist positions:
-  see [deck_with_balustrade](../deck_with_balustrade/).
+  joist on a deck built to NZS 3604 clause 7.4. **Both balustraded edges are a
+  single joist.** A second one is modelled but not confirmed: see
+  [deck](../deck/).
 - **Paling fixings.** 4.2.7's 3 × 60x3.15 nails per rail are sized for a 125 mm
   board. A 75 mm board has less room before it splits, so pre-drill, or use
   stainless screws. Fixings are more likely to fail than the timber. Check the
@@ -140,7 +141,7 @@ and not a design check:
   its corner post to the mitre, and the block is what carries that. Screw the
   block to both corner posts and up into both caps, either side of the mitre.
   Keep the screws clear of the mitre faces so they don't split the points.
-- **Little room for timber movement.** The widest gap is 90.2 mm against the
+- **Little room for timber movement.** The widest gap is 90.5 mm against the
   100 mm limit, about 10 mm of margin. A paling that shrinks, cups or is fixed
   slightly off its mark eats into that. Set out the palings with a spacer
   block, and check the gaps after the timber has dried.

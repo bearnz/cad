@@ -13,9 +13,12 @@ Figure 4.8:
   bolts**: through the post and both plies, with a 50x50x3 washer under the
   head and the nut. Heads and nuts aren't countersunk.
 - One bolt is 25 mm below the top of the joist and the other 25 mm above its
-  bottom. On these 190 mm joists, under 19 mm decking, that puts them 44 mm and
-  184 mm below the deck surface, 140 mm apart.
-- The post's bottom is flush with the bottom of the joist.
+  bottom. On the new 190 mm joists, under 30 mm decking, that puts them 55 mm and
+  195 mm below the deck surface, 140 mm apart. The decking thickness is
+  approximate, so mark the bolts from the top of the joist, not the deck
+  surface.
+- The post's bottom is flush with the bottom of the new joist. On the short
+  edge the post sits against the old joist, which measures 5 mm deeper.
 - The deck under it follows NZS 3604:2011 section 7.4, and the post is
   positioned as in its Figure 7.10(c).
 
@@ -26,19 +29,20 @@ plus 2 mm each side (`TRIM_CLEARANCE`, a placeholder). The build prints where
 each cut starts and ends, measured from the outside corner of the framing. Add
 30 mm to measure from the outside corner of the trim. Between cuts, each length
 of trim left needs its own fixings, including the short piece at the corner.
-Don't cut until the joists are measured, because a post may have to move.
+Don't cut until the strengthening is confirmed (below). On the long edge the
+trim comes off and goes back over the new joist.
 
-The bolts go through 186 mm: the post, two 45 mm plies and two washers. With
-a nut and two threads showing, that's **M12 x 210** bolts, 20 of them. The
-length is rounded up to 10 mm; check what the merchant stocks. Use Type 304
+With a double joist the bolts go through 186 mm: the post, two 45 mm plies and
+two washers. With a nut and two threads showing, that's **M12 x 210** bolts, 20
+of them. **Don't buy them yet**: the second joist isn't confirmed. The length is rounded up to 10 mm; check what the merchant stocks. Use Type 304
 stainless in treated timber (4.2.7, see the balustrade README).
 
 The nut and inside washer need room on the deck side of the framing.
 
-- **Short edge:** the double edge joist runs parallel to the joists, so behind
-  it is open.
-- **Long edge:** the double boundary joist has the joist ends butting into
-  it, and a nut can't go where a joist end is.
+- **Short edge:** the edge joist runs parallel to the joists, so behind it is
+  open.
+- **Long edge:** the boundary joist has the joist ends butting into it, and a
+  nut can't go where a joist end is.
 
 For each post, the build looks for the bolt position nearest the middle of
 the post that leaves the hardware at least 2 mm clear of other framing and
@@ -61,31 +65,20 @@ nothing else overlaps.
 
 ## Where it stands
 
-With the placeholder joist spacing (deck/build.py):
+**The second joists are proposed, not confirmed.** Both edges are a single
+45 mm joist today. The [deck](../deck/) model adds a second one to each, tied in
+with screws and nogs. The check "Strengthening agreed by SPAX or an engineer"
+prints TODO until `STRENGTHENING_CONFIRMED` is set in `deck/build.py`. A TODO
+doesn't fail the build, so **a passing build isn't a go-ahead to build**.
 
-| Post | Bolts along the run | Off the post's centre | |
-|---|---|---|---|
-| Long 0 (corner) | 117 mm | +8 mm | Clears the edge joist and the short run's corner nuts |
-| Long 1 | 961 mm | +12 mm | Clears a joist end |
-| Long 2 | 1806 mm | +15 mm | Clears a joist end, at the limit |
-| Long 3 to 6 | | | **A joist end behind every position** (TODO) |
-| Short 0 (corner) | 120 mm | +12 mm | Clears the long run's corner nuts |
-| Short 1, 2 | | 0 | Open behind |
+**Everything fits.** All ten posts have a bolt position. Eight are at the post's
+centre. The two corner posts' bolts move 8 mm and 12 mm off-centre, away from
+the corner, because both runs' nuts meet in the inside corner of the framing.
+Moving every joist 10 mm either way, the accuracy of the measurements, still
+passes.
 
-The long-run posts are at 841 mm centres and the placeholder joists at 422,
-so a post lands near a joist end every other bay or so. This depends entirely
-on where the real joists are, so the check prints TODO, not FAIL, until
-`JOIST_CENTRES` is measured. Once measured, a post with a joist behind it
-could:
-
-1. **Move.** The posts are at 841 mm centres against a limit of 1000, so
-   there's room to shift a post into the joist bay next to it. The palings in
-   the bays either side follow.
-2. **Have its bolts moved further off-centre**, if a closer edge distance in
-   the post is acceptable (`MIN_BOLT_EDGE_IN_POST`, a placeholder).
-
-At the corner, both runs' nuts meet in the inside corner of the framing. That
-is why the corner bolts sit 8 mm and 12 mm off-centre, away from the corner.
+The posts are fixed with MBIE's two M12 bolts. SPAX's sheet uses four 10x200
+screws per post instead, which isn't modelled. Ask which to use.
 
 ## Not checked yet
 

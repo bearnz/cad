@@ -23,9 +23,12 @@ import sys
 import FreeCAD as App
 import Part
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from save_model import save
+
 # --- Deck (measured) -------------------------------------------------------
-LONG_RUN = 5200.0  # balustrade length along the long edge, from the corner
-SHORT_RUN = 1800.0  # balustrade length along the short edge, from the corner to the steps
+LONG_RUN = 5204.0  # balustrade length along the long edge, from the corner
+SHORT_RUN = 1839.0  # along the short edge, from the corner to the steps: 1794 measured, plus the new 45 mm joist (deck/build.py)
 DECK_HEIGHT = 960.0  # deck surface above ground at the highest point
 
 # --- Rules: NZ F4/AS1 3rd edition, amendment 2 (effective 1 January 2017) --
@@ -52,9 +55,9 @@ PALING_FACE = "inside"  # "inside": deck side, so the rails are not footholds; o
 # MBIE "Barrier guide and updates": 90x90 posts at 1000 mm centres maximum.
 MAX_POST_SPACING = 1000.0
 # Post length below the deck surface. MBIE Figure 4.8 has the post's bottom
-# flush with the bottom of the joist it bolts to: here 19 mm decking on 190 mm
-# joists (deck/build.py).
-POST_BELOW_DECK = 209.0
+# flush with the bottom of the joist it bolts to: here 30 mm decking on the new
+# 190 mm joists (deck/build.py).
+POST_BELOW_DECK = 220.0
 BOTTOM_GAP = 50.0  # deck surface to underside of the bottom rail
 GAP_MARGIN = 5.0  # design paling gaps this much under MAX_OPENING; 5 for a more open look
 # Each corner post's distance back from the deck corner along its own joist.
@@ -259,13 +262,7 @@ def build_variant(name, joint, block, offset):
     """Build, save and export one variant. Returns (parts, bays, cut list rows)."""
     parts, bays = design_parts(joint, block, offset)
 
-    doc = App.newDocument(name)
-    for label, shape in parts:
-        doc.addObject("Part::Feature", label).Shape = shape
-    doc.recompute()
-    doc.saveAs(os.path.join(OUT_DIR, f"{name}.FCStd"))
-    Part.export(doc.Objects, os.path.join(OUT_DIR, f"{name}.step"))
-    App.closeDocument(doc.Name)
+    save(OUT_DIR, name, parts)
 
     rows = cut_list(parts, joint)
     with open(os.path.join(OUT_DIR, f"{name}_cut_list.csv"), "w", newline="") as f:
