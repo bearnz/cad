@@ -7,15 +7,26 @@ import FreeCAD as App
 import Part
 
 
-def show_on_opening(path, names):
-    """Mark every part visible. FreeCADCmd saves no display settings, and without
-    them FreeCAD opens the file with every part hidden."""
-    views = "".join(f'<ViewProvider name="{n}" expanded="0"><Properties Count="1" TransientCount="0">'
-                    '<Property name="Visibility" type="App::PropertyBool"><Bool value="true"/></Property>'
-                    "</Properties></ViewProvider>" for n in names)
+# Colours (red, green, blue, 0 to 255), by the first text found in a part's label.
+NEW, TIMBER = (64, 166, 77), (230, 191, 128)  # green: proposed, not on the deck now
+COLOURS = [("Bolt", (26, 26, 26)), ("Screw", (217, 26, 26)), ("Boundary_Ply0", NEW), ("Edge_Ply1", NEW), ("Nog", NEW),
+           ("Filler", NEW), ("Trim", (115, 71, 38)), ("Decking", (153, 107, 71)), ("Bearer", (115, 128, 153)),
+           ("Ply", TIMBER), ("Joist", TIMBER), ("Post", (179, 179, 191)), ("", (217, 217, 217))]
+
+
+def add_display(path, objects):
+    """Save each part as visible and coloured. FreeCADCmd saves no display
+    settings, and without them FreeCAD opens the file with every part hidden."""
+    views = ""
+    for o in objects:
+        r, g, b = next(colour for text, colour in COLOURS if text in o.Label)
+        views += (f'<ViewProvider name="{o.Name}" expanded="0"><Properties Count="2" TransientCount="0">'
+                  '<Property name="Visibility" type="App::PropertyBool"><Bool value="true"/></Property>'
+                  '<Property name="ShapeColor" type="App::PropertyColor">'
+                  f'<PropertyColor value="{r << 24 | g << 16 | b << 8 | 255}"/></Property></Properties></ViewProvider>')
     with zipfile.ZipFile(path, "a", zipfile.ZIP_DEFLATED) as z:
         z.writestr("GuiDocument.xml", "<?xml version='1.0' encoding='utf-8'?><Document SchemaVersion=\"1\">"
-                   f'<ViewProviderData Count="{len(names)}">{views}</ViewProviderData><Camera settings=""/></Document>')
+                   f'<ViewProviderData Count="{len(objects)}">{views}</ViewProviderData><Camera settings=""/></Document>')
 
 
 def save(out_dir, name, parts):
@@ -26,6 +37,6 @@ def save(out_dir, name, parts):
     doc.recompute()
     path = os.path.join(out_dir, f"{name}.FCStd")
     doc.saveAs(path)
-    show_on_opening(path, [o.Name for o in doc.Objects])
+    add_display(path, doc.Objects)
     Part.export(doc.Objects, os.path.join(out_dir, f"{name}.step"))
     App.closeDocument(doc.Name)
