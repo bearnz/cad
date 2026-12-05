@@ -19,6 +19,9 @@ repo root:
 ```
 
 Output (`.FCStd`, STEP and a cut list) goes to `out/`, which git ignores.
+`deck_with_balustrade` also writes the materials to buy to
+[deck_with_balustrade/MATERIALS.md](deck_with_balustrade/MATERIALS.md), which
+is kept in git.
 
 ## Testing
 
