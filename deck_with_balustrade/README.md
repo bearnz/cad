@@ -64,10 +64,11 @@ framing, the trim clears the posts, every post has a bolt position, the bolts cl
 nothing else overlaps.
 
 It also writes [MATERIALS.md](MATERIALS.md): the new timber in buying
-lengths, and the fixings, worked out from both designs' cut lists. Unlike
-`out/`, it's kept in git, so a design change shows up as a change to the
-shopping list. The stock lengths, saw cut and spares it assumes are
-placeholders at the top of `build.py`.
+lengths, and the fixings, worked out from both designs' cut lists, with an
+option and price for each from [prices.py](prices.py) and a total. Unlike
+`out/`, it's kept in git, so a design or price change shows up as a change to
+the shopping list. The saw cut and spares it assumes are placeholders at the
+top of `build.py`.
 
 ## Where it stands
 
@@ -104,26 +105,76 @@ screws per post instead, which isn't modelled. Ask which to use.
 
 ## Tools
 
-Not from the model or the guide: a starting list.
+A starting list, not from the model or the guide. Each has one option and its price,
+from the retailers' websites on 6 December 2026 with no store chosen. They're mostly
+from Bunnings, which shows prices without a store. Mitre 10 was checked for the
+power tools only, and PlaceMakers and Carters weren't checked for tools.
 
-- **Measuring and marking:** tape, pencil, speed and combination squares, a
-  1200 mm level and a post level, string line, a sliding bevel for SPAX's 15
-  degree screws, and a spacer block for the paling gaps (the widest is 90.5 mm
-  against the 100 mm limit).
-- **Cutting:** a sliding mitre saw for the cap's 45 degree mitres, a circular
-  saw for the posts (it may take a cut from each side) and the filler strip,
-  an oscillating multi-tool to cut the trim back at each post in place,
-  chisels to clean those cuts, and a handsaw.
-- **Drilling and driving:** a drill and an impact driver with the bit the
-  SPAX box names, an auger bit for the M12 bolts at least 230 mm long (they
-  go through 186 mm; ask the engineer the hole size), pilot bits and a
-  countersink.
-- **Fastening:** a hammer and nail punch; a socket set with a ratchet and
-  extension, and a ring spanner, sized to the nuts you buy (18 or 19 mm for
-  M12); clamps, two of them at least 600 mm to hold the new joist to the old;
-  props to hold each post plumb while it's drilled and bolted.
-- **Taking apart:** a flat pry bar and a nail puller, for the long edge's trim
-  and maybe a deck board.
-- **Site and safety:** sawhorses, a head torch and knee pads for under the
-  deck, safety glasses, hearing protection, gloves, and a P2 mask for treated
-  timber dust.
+**About $1,234.99 if you have none of them**, $706.00 of that for the four power tools. Skip
+what you already own, and consider hiring or borrowing the mitre saw.
+
+### Measuring and marking
+
+| Tool | Option | Price | Other prices seen |
+|---|---|---|---|
+| Tape measure, 8 m | [Stanley 8m Tape Measure](https://www.bunnings.co.nz/stanley-8m-tape-measure_p0680705) | $11.98 | Craftright 8m $2.98 |
+| Speed square | [Alf Tools 1 Way Square Speed Square 170mm (special order)](https://www.bunnings.co.nz/alf-tools-1-way-square-speed-square-170mm_p0424963) | $21.95 | Crescent Lufkin 150mm folding $42.90 |
+| Combination square | [Craftright 300mm Combination Square](https://www.bunnings.co.nz/craftright-300mm-combination-square_p0919682) | $11.98 | Trojan 300mm $20.48 |
+| Level, 1200 mm | [Stanley 1200mm High Impact ABS Resin Spirit Level](https://www.bunnings.co.nz/stanley-1200mm-high-impact-abs-resin-spirit-level_p5660383) | $26.50 | Stabila Type 96 1200mm $147.50 |
+| Post level | [Empire Post and Pipe Level](https://www.bunnings.co.nz/empire-post-and-pipe-level_p5663817) | $14.99 |  |
+| String line | [Trojan 100m Brickline Pink](https://www.bunnings.co.nz/trojan-100m-brickline-pink_p0777815) | $10.98 |  |
+| Sliding bevel, for SPAX's 15 degrees | [Trojan 250mm Sliding Bevel](https://www.bunnings.co.nz/trojan-250mm-sliding-bevel_p0913298) | $19.98 | Craftright 190mm $5.48 |
+| Spacer block for the paling gaps | An offcut, cut to 90 mm | $0.00 |  |
+
+### Cutting
+
+| Tool | Option | Price | Other prices seen |
+|---|---|---|---|
+| Sliding mitre saw, for the cap's mitres | [Ozito 2100W 254mm Double Bevel Sliding Mitre Saw SCMS-2125](https://www.bunnings.co.nz/ozito-2100w-254mm-10-corded-double-bevel-sliding-mitre-saw-scms-2125_p6290588) | $299.00 | Bunnings: Ryobi 2000W 254mm $430. Mitre 10: Black+Decker 1500W 216mm slide $269, Tooline $349 |
+| Circular saw | [Ryobi 1500W 184mm Corded Circular Saw](https://www.bunnings.co.nz/ryobi-1500w-184mm-corded-circular-saw_p0013549) | $99.00 | Mitre 10: Stanley 1650W 190mm $99.99 |
+| Oscillating multi-tool, for the trim cuts | [Ryobi 18V ONE+ Multi-Tool, skin only (uses the drill kit's battery)](https://www.bunnings.co.nz/ryobi-18v-one-multi-tool-skin-only_p1024308) | $99.00 | Mitre 10: Black+Decker 300W corded $79 |
+| Chisels | [Craftright Wood Chisel Set, 3 piece](https://www.bunnings.co.nz/craftright-wood-chisel-set-3-piece_p0985355) | $16.95 |  |
+| Handsaw | [Bahco 550mm 7TPI Handsaw](https://www.bunnings.co.nz/bahco-550mm-7tpi-handsaw_p0445162) | $16.18 | Irwin 550mm Jack $22.99 |
+
+### Drilling and driving
+
+| Tool | Option | Price | Other prices seen |
+|---|---|---|---|
+| Drill and impact driver | [Ryobi 18V ONE+ Hammer Drill & Impact Driver Kit (in store only)](https://www.bunnings.co.nz/ryobi-18v-one-hammer-drill-impact-driver-kit_p0539752) | $209.00 | Mitre 10: Stanley V20 2-piece kit $213, DeWALT 18V XR 2-piece $299 |
+| Auger bit for the M12 bolts | [Diablo 13 x 445mm Auger Bit](https://www.bunnings.co.nz/diablo-13-x-445mm-auger-bit_p0356847) | $54.87 | Diablo 12 x 445mm $52.38; Sutton 500 x 13mm $83.34. Ask the engineer the hole size |
+| T50 bit for the SPAX screws | Not found on the four sites: ask where you buy the screws |  |  |
+| Pilot drill bits | [Frost 13 Piece Metric HSS Drill Bit Set](https://www.bunnings.co.nz/frost-drill-bit-set-13-pc-metric-hss-92256_p0138452) | $19.73 |  |
+| Countersink | [Ryobi 4-Piece Countersink Drill Bit Set](https://www.bunnings.co.nz/ryobi-4-piece-countersink-drill-bit-set_p0525187) | $12.99 |  |
+
+### Fastening
+
+| Tool | Option | Price | Other prices seen |
+|---|---|---|---|
+| Claw hammer | [Craftright 20oz Solid Claw Hammer](https://www.bunnings.co.nz/craftright-20oz-solid-claw-hammer_p0095320) | $9.98 | Estwing 20oz $83.65 |
+| Nail punch | [Trojan 3 Piece Nail Punch Set](https://www.bunnings.co.nz/trojan-3-piece-nail-punch-set_p0423026) | $12.98 |  |
+| Spanner for the M12 nuts | [Trojan 19mm Combination Spanner](https://www.bunnings.co.nz/trojan-19mm-combination-spanner_p0715529) | $11.98 | Kincrome 55 piece 1/2" metric socket set $170.95. M12 nuts may be 18 mm: check the nuts first |
+| Clamps, 600 mm, two | [Trojan 600 x 120mm F Clamp, two at $27.98](https://www.bunnings.co.nz/trojan-600-x-120mm-f-clamp_p0319703) | $55.96 | IRWIN Pro 600mm $53 each; Craftright 600mm quick-action pair $22.98 |
+| Props to hold posts plumb | Offcuts | $0.00 |  |
+
+### Taking apart
+
+| Tool | Option | Price | Other prices seen |
+|---|---|---|---|
+| Flat pry bar | [Kango 380mm Flat Pry Bar](https://www.bunnings.co.nz/kango-380mm-flat-pry-bar_p0553621) | $33.99 |  |
+| Nail puller | [Craftright 30cm Bear Claw Nail Puller](https://www.bunnings.co.nz/craftright-30cm-bear-claw-nail-puller_p5610004) | $18.98 |  |
+
+### Site and safety
+
+| Tool | Option | Price | Other prices seen |
+|---|---|---|---|
+| Sawhorses | [Craftright Folding Saw Horse, 2 pack](https://www.bunnings.co.nz/craftright-folding-saw-horse-2-pack_p5828526) | $49.00 | ToughBuilt folding $57.88 each |
+| Head torch | [Energizer 250lm Headlamp HDL10](https://www.bunnings.co.nz/energizer-250lm-headlamp-hdl10_p0535733) | $25.89 |  |
+| Knee pads | [Saxon Knee Pads](https://www.bunnings.co.nz/saxon-knee-pads_p0721381) | $9.28 |  |
+| Safety glasses | [Bolle Safety Swift Clear Lens Safety Glasses](https://www.bunnings.co.nz/boll-safety-blue-temples-clear-lens-swift-safety-glasses_p0866014) | $5.90 |  |
+| Hearing protection | [Citeco Folding Earmuffs](https://www.bunnings.co.nz/citeco-folding-earmuffs_p0423456) | $20.98 |  |
+| Gloves | [Citeco Cut and Impact Resistant Work Gloves](https://www.bunnings.co.nz/citeco-large-grey-cut-and-impact-resistant-work-gloves_p1079269) | $21.00 |  |
+| P2 masks, for treated timber dust | [3M Builders P2 Respirator, 3 pack](https://www.bunnings.co.nz/3m-builders-p2-respirator-3-pack_p0278436) | $13.99 |  |
+
+Batteries: the Ryobi multi-tool is sold without one, and runs on the drill
+kit's ONE+ batteries. Check the kit comes with a battery and charger before
+buying the multi-tool on its own.
