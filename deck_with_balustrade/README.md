@@ -63,6 +63,12 @@ runs fit the deck, the posts are flush with the joist bottom and bear on the
 framing, the trim clears the posts, every post has a bolt position, the bolts clear the joists, and
 nothing else overlaps.
 
+It also writes [MATERIALS.md](MATERIALS.md): the new timber in buying
+lengths, and the fixings, worked out from both designs' cut lists. Unlike
+`out/`, it's kept in git, so a design change shows up as a change to the
+shopping list. The stock lengths, saw cut and spares it assumes are
+placeholders at the top of `build.py`.
+
 ## Where it stands
 
 **The second joists are proposed, not confirmed.** Both edges are a single
@@ -95,3 +101,29 @@ screws per post instead, which isn't modelled. Ask which to use.
 - **Hardware sizes.** The head, nut and thread allowance are approximate.
   They are used only for clearances and the bolt length.
 - **Spanner room** round the nuts under the deck isn't modelled.
+
+## Tools
+
+Not from the model or the guide: a starting list.
+
+- **Measuring and marking:** tape, pencil, speed and combination squares, a
+  1200 mm level and a post level, string line, a sliding bevel for SPAX's 15
+  degree screws, and a spacer block for the paling gaps (the widest is 90.5 mm
+  against the 100 mm limit).
+- **Cutting:** a sliding mitre saw for the cap's 45 degree mitres, a circular
+  saw for the posts (it may take a cut from each side) and the filler strip,
+  an oscillating multi-tool to cut the trim back at each post in place,
+  chisels to clean those cuts, and a handsaw.
+- **Drilling and driving:** a drill and an impact driver with the bit the
+  SPAX box names, an auger bit for the M12 bolts at least 230 mm long (they
+  go through 186 mm; ask the engineer the hole size), pilot bits and a
+  countersink.
+- **Fastening:** a hammer and nail punch; a socket set with a ratchet and
+  extension, and a ring spanner, sized to the nuts you buy (18 or 19 mm for
+  M12); clamps, two of them at least 600 mm to hold the new joist to the old;
+  props to hold each post plumb while it's drilled and bolted.
+- **Taking apart:** a flat pry bar and a nail puller, for the long edge's trim
+  and maybe a deck board.
+- **Site and safety:** sawhorses, a head torch and knee pads for under the
+  deck, safety glasses, hearing protection, gloves, and a P2 mask for treated
+  timber dust.
