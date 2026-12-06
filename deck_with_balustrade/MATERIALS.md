@@ -14,7 +14,9 @@ About **$2,161.92** for the materials, at the prices below, $1,544.21 of it for 
 Prices checked on the retailers' websites on 6 December 2026, with no store chosen.
 Guessed, not found online: 75x25.
 Not in the total: screws for the corner block.
-Tools are budgeted separately in the [README](README.md#tools).
+
+With the tools in the [README](README.md#tools), $1,234.99 if you own none of them, the approximate
+total is **about $3,400** ($3,396.91).
 
 ## Timber
 

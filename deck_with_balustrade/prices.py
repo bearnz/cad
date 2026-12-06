@@ -16,6 +16,10 @@ metre, any stock length) or `lengths` ({stock length in mm: price}) for timber
 sold only in some lengths, which build.py then packs the cuts into.
 `estimate` marks a price that wasn't found and is a guess.
 
+TOOLS is the README's tools list, by task: one option each (`url` None for
+something you make or don't have a source for, `price` None if not found).
+`power` marks the power tools, totalled on their own.
+
 FIXINGS is keyed by the ids in build.py's fixings list. `price` is per pack of
 `pack` pieces (nails come by weight: `pack` is about how many, from the nail's
 steel volume). Without a quantity, one pack is priced.
@@ -147,4 +151,93 @@ EXTRAS = [
         "price": 36.92,
         "note": "Check it suits the treated timber you buy.",
     },
+]
+
+TOOLS = [
+    ("Measuring and marking", [
+        {"tool": "Tape measure, 8 m", "product": "Stanley 8m Tape Measure",
+         "url": f"{BUNNINGS}/stanley-8m-tape-measure_p0680705", "price": 11.98, "others": "Craftright 8m $2.98"},
+        {"tool": "Speed square", "product": "Alf Tools 1 Way Square Speed Square 170mm (special order)",
+         "url": f"{BUNNINGS}/alf-tools-1-way-square-speed-square-170mm_p0424963", "price": 21.95,
+         "others": "Crescent Lufkin 150mm folding $42.90"},
+        {"tool": "Combination square", "product": "Craftright 300mm Combination Square",
+         "url": f"{BUNNINGS}/craftright-300mm-combination-square_p0919682", "price": 11.98, "others": "Trojan 300mm $20.48"},
+        {"tool": "Level, 1200 mm", "product": "Stanley 1200mm High Impact ABS Resin Spirit Level",
+         "url": f"{BUNNINGS}/stanley-1200mm-high-impact-abs-resin-spirit-level_p5660383", "price": 26.50,
+         "others": "Stabila Type 96 1200mm $147.50"},
+        {"tool": "Post level", "product": "Empire Post and Pipe Level",
+         "url": f"{BUNNINGS}/empire-post-and-pipe-level_p5663817", "price": 14.99},
+        {"tool": "String line", "product": "Trojan 100m Brickline Pink",
+         "url": f"{BUNNINGS}/trojan-100m-brickline-pink_p0777815", "price": 10.98},
+        {"tool": "Sliding bevel, for SPAX's 15 degrees", "product": "Trojan 250mm Sliding Bevel",
+         "url": f"{BUNNINGS}/trojan-250mm-sliding-bevel_p0913298", "price": 19.98, "others": "Craftright 190mm $5.48"},
+        {"tool": "Spacer block for the paling gaps", "product": "An offcut, cut to 90 mm", "url": None, "price": 0},
+    ]),
+    ("Cutting", [
+        {"tool": "Sliding mitre saw, for the cap's mitres",
+         "product": "Ozito 2100W 254mm Double Bevel Sliding Mitre Saw SCMS-2125",
+         "url": f"{BUNNINGS}/ozito-2100w-254mm-10-corded-double-bevel-sliding-mitre-saw-scms-2125_p6290588",
+         "price": 299, "power": True,
+         "others": "Bunnings: Ryobi 2000W 254mm $430. Mitre 10: Black+Decker 1500W 216mm slide $269, Tooline $349"},
+        {"tool": "Circular saw", "product": "Ryobi 1500W 184mm Corded Circular Saw",
+         "url": f"{BUNNINGS}/ryobi-1500w-184mm-corded-circular-saw_p0013549", "price": 99, "power": True,
+         "others": "Mitre 10: Stanley 1650W 190mm $99.99"},
+        {"tool": "Oscillating multi-tool, for the trim cuts",
+         "product": "Ryobi 18V ONE+ Multi-Tool, skin only (uses the drill kit's battery)",
+         "url": f"{BUNNINGS}/ryobi-18v-one-multi-tool-skin-only_p1024308", "price": 99, "power": True,
+         "others": "Mitre 10: Black+Decker 300W corded $79"},
+        {"tool": "Chisels", "product": "Craftright Wood Chisel Set, 3 piece",
+         "url": f"{BUNNINGS}/craftright-wood-chisel-set-3-piece_p0985355", "price": 16.95},
+        {"tool": "Handsaw", "product": "Bahco 550mm 7TPI Handsaw",
+         "url": f"{BUNNINGS}/bahco-550mm-7tpi-handsaw_p0445162", "price": 16.18, "others": "Irwin 550mm Jack $22.99"},
+    ]),
+    ("Drilling and driving", [
+        {"tool": "Drill and impact driver", "product": "Ryobi 18V ONE+ Hammer Drill & Impact Driver Kit (in store only)",
+         "url": f"{BUNNINGS}/ryobi-18v-one-hammer-drill-impact-driver-kit_p0539752", "price": 209, "power": True,
+         "others": "Mitre 10: Stanley V20 2-piece kit $213, DeWALT 18V XR 2-piece $299"},
+        {"tool": "Auger bit for the M12 bolts", "product": "Diablo 13 x 445mm Auger Bit",
+         "url": f"{BUNNINGS}/diablo-13-x-445mm-auger-bit_p0356847", "price": 54.87,
+         "others": "Diablo 12 x 445mm $52.38; Sutton 500 x 13mm $83.34. Ask the engineer the hole size"},
+        {"tool": "T50 bit for the SPAX screws",
+         "product": "Not found on the four sites: ask where you buy the screws", "url": None, "price": None},
+        {"tool": "Pilot drill bits", "product": "Frost 13 Piece Metric HSS Drill Bit Set",
+         "url": f"{BUNNINGS}/frost-drill-bit-set-13-pc-metric-hss-92256_p0138452", "price": 19.73},
+        {"tool": "Countersink", "product": "Ryobi 4-Piece Countersink Drill Bit Set",
+         "url": f"{BUNNINGS}/ryobi-4-piece-countersink-drill-bit-set_p0525187", "price": 12.99},
+    ]),
+    ("Fastening", [
+        {"tool": "Claw hammer", "product": "Craftright 20oz Solid Claw Hammer",
+         "url": f"{BUNNINGS}/craftright-20oz-solid-claw-hammer_p0095320", "price": 9.98, "others": "Estwing 20oz $83.65"},
+        {"tool": "Nail punch", "product": "Trojan 3 Piece Nail Punch Set",
+         "url": f"{BUNNINGS}/trojan-3-piece-nail-punch-set_p0423026", "price": 12.98},
+        {"tool": "Spanner for the M12 nuts", "product": "Trojan 19mm Combination Spanner",
+         "url": f"{BUNNINGS}/trojan-19mm-combination-spanner_p0715529", "price": 11.98,
+         "others": "Kincrome 55 piece 1/2\" metric socket set $170.95. M12 nuts may be 18 mm: check the nuts first"},
+        {"tool": "Clamps, 600 mm, two", "product": "Trojan 600 x 120mm F Clamp, two at $27.98",
+         "url": f"{BUNNINGS}/trojan-600-x-120mm-f-clamp_p0319703", "price": 55.96,
+         "others": "IRWIN Pro 600mm $53 each; Craftright 600mm quick-action pair $22.98"},
+        {"tool": "Props to hold posts plumb", "product": "Offcuts", "url": None, "price": 0},
+    ]),
+    ("Taking apart", [
+        {"tool": "Flat pry bar", "product": "Kango 380mm Flat Pry Bar",
+         "url": f"{BUNNINGS}/kango-380mm-flat-pry-bar_p0553621", "price": 33.99},
+        {"tool": "Nail puller", "product": "Craftright 30cm Bear Claw Nail Puller",
+         "url": f"{BUNNINGS}/craftright-30cm-bear-claw-nail-puller_p5610004", "price": 18.98},
+    ]),
+    ("Site and safety", [
+        {"tool": "Sawhorses", "product": "Craftright Folding Saw Horse, 2 pack",
+         "url": f"{BUNNINGS}/craftright-folding-saw-horse-2-pack_p5828526", "price": 49,
+         "others": "ToughBuilt folding $57.88 each"},
+        {"tool": "Head torch", "product": "Energizer 250lm Headlamp HDL10",
+         "url": f"{BUNNINGS}/energizer-250lm-headlamp-hdl10_p0535733", "price": 25.89},
+        {"tool": "Knee pads", "product": "Saxon Knee Pads", "url": f"{BUNNINGS}/saxon-knee-pads_p0721381", "price": 9.28},
+        {"tool": "Safety glasses", "product": "Bolle Safety Swift Clear Lens Safety Glasses",
+         "url": f"{BUNNINGS}/boll-safety-blue-temples-clear-lens-swift-safety-glasses_p0866014", "price": 5.90},
+        {"tool": "Hearing protection", "product": "Citeco Folding Earmuffs",
+         "url": f"{BUNNINGS}/citeco-folding-earmuffs_p0423456", "price": 20.98},
+        {"tool": "Gloves", "product": "Citeco Cut and Impact Resistant Work Gloves",
+         "url": f"{BUNNINGS}/citeco-large-grey-cut-and-impact-resistant-work-gloves_p1079269", "price": 21},
+        {"tool": "P2 masks, for treated timber dust", "product": "3M Builders P2 Respirator, 3 pack",
+         "url": f"{BUNNINGS}/3m-builders-p2-respirator-3-pack_p0278436", "price": 13.99},
+    ]),
 ]
