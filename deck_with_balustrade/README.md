@@ -78,6 +78,8 @@ from the tools in `prices.py`, so both files show the same total.
 with screws and nogs. The check "Strengthening agreed by SPAX or an engineer"
 prints TODO until `STRENGTHENING_CONFIRMED` is set in `deck/build.py`. A TODO
 doesn't fail the build, so **a passing build isn't a go-ahead to build**.
+[ENGINEER_BRIEF.md](ENGINEER_BRIEF.md) sets out the questions for whoever
+confirms it.
 
 **Everything fits.** All ten posts have a bolt position. Eight are at the post's
 centre. The two corner posts' bolts move 8 mm and 12 mm off-centre, away from
