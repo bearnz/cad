@@ -45,6 +45,7 @@ def load(name, path):
 
 bal = load("balustrade_build", "balustrade/build.py")
 deck = load("deck_build", "deck/build.py")
+prices = load("prices", "deck_with_balustrade/prices.py")
 
 VARIANT = "balustrade"  # which balustrade variant to fit (see bal.VARIANTS)
 
@@ -64,9 +65,11 @@ TRIM_CLEARANCE = 2.0  # gap each side of a post where the deck's edge trim is cu
 # Nails from MBIE 4.2.7: per rail end (skewed), per post into the cap, and per
 # paling into each rail
 RAIL_NAILS, CAP_NAILS, PALING_NAILS = 4, 4, 3
-# Placeholders, check with the merchant: stock lengths (1.8 to 6.0 m in 0.3 m
-# steps), the saw cut, and what comes off each end of a new length
-STOCK_LENGTHS = [1800 + 300 * i for i in range(15)]
+# Stock lengths, 2.4 to 6.0 m in 0.6 m steps: PlaceMakers lists 90x45 in 3.6 to
+# 6.0 m in these steps, and Bunnings posts in 1.8 and 3.0 m. Timber sold only in
+# some lengths gives them in prices.py. Placeholders: the saw cut, and what
+# comes off each end of a new length.
+STOCK_LENGTHS = [2400 + 600 * i for i in range(7)]
 KERF, END_TRIM = 3.0, 10.0
 SPARES = {"Post": 1, "Paling": 4}  # extra pieces to buy, by member
 MATERIALS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "MATERIALS.md")
@@ -187,38 +190,49 @@ def overlaps(parts, allowed):
     return found
 
 
-def stock(cuts):
+def stock(cuts, lengths):
     """Buying lengths for a list of cut lengths in mm, as {stock length: qty}.
-    Longest cut first, each into the first length with room or else a new 6 m
-    one; then each length shrinks to the shortest stock length that holds it."""
+    Longest cut first, each into the first length with room or else a new
+    length of the longest stock; then each length shrinks to the shortest
+    stock length that holds it."""
     def need(cs):
         return 2 * END_TRIM + sum(cs) + KERF * (len(cs) - 1)
 
-    longest = STOCK_LENGTHS[-1]
-    lengths = []
+    longest = lengths[-1]
+    bought = []
     for c in sorted(cuts, reverse=True):
         if need([c]) > longest:
             raise ValueError(f"a {c:.0f} mm cut is longer than any stock length")
-        for cs in lengths:
+        for cs in bought:
             if need(cs + [c]) <= longest:
                 cs.append(c)
                 break
         else:
-            lengths.append([c])
+            bought.append([c])
     buy = {}
-    for cs in lengths:
-        s = next(s for s in STOCK_LENGTHS if need(cs) <= s)
+    for cs in bought:
+        s = next(s for s in lengths if need(cs) <= s)
         buy[s] = buy.get(s, 0) + 1
     return buy
 
 
+def money(x):
+    return "" if x is None else f"${x:,.2f}"
+
+
+def option(p):
+    """A price entry as a markdown link with its retailer."""
+    return f"[{p['product']}]({p['url']}), {p['retailer']}"
+
+
 def materials(bal_rows, deck_rows, n_bolts, trim_pieces):
-    """Write MATERIALS.md: the new timber in buying lengths, and the fixings,
-    from the two cut lists. Returns the timber rows, for printing."""
+    """Write MATERIALS.md: the new timber in buying lengths, the fixings, where
+    to buy them and what they cost, from the two cut lists and prices.py.
+    Returns the timber rows and the total, for printing."""
     wait = not deck.STRENGTHENING_CONFIRMED
     filler = f"{deck.DECKING_W:.0f}x{deck.DECKING_T:.0f} decking, cut down its length"
-    groups = {}  # what to buy -> [(use, length, qty)], and whether it waits on the engineer
-    waits = set()
+    groups = {}  # what to buy -> [(use, length, qty)]
+    waits = set()  # what to buy that waits on the engineer
     spared = set()
     for m, s, l, q, _ in bal_rows:
         groups.setdefault(s, []).append((NAMES[m], l, q))
@@ -235,28 +249,51 @@ def materials(bal_rows, deck_rows, n_bolts, trim_pieces):
 
     timber = []
     for key, uses in groups.items():
-        buy = stock([l for _, l, q in uses for _ in range(q)])
-        timber.append((key, ", ".join(f"{q} x {l} mm {u}" for u, l, q in uses),
-                       ", ".join(f"{q} x {s / 1000:.1f} m" for s, q in sorted(buy.items(), reverse=True)),
-                       sum(s * q for s, q in buy.items()) / 1000, key in waits))
+        p = prices.TIMBER.get(key)
+        sold = (p or {}).get("lengths")
+        buy = stock([l for _, l, q in uses for _ in range(q)], sorted(sold) if sold else STOCK_LENGTHS)
+        metres = sum(s * q for s, q in buy.items()) / 1000
+        cost = (sum(q * sold[s] for s, q in buy.items()) if sold
+                else p["per_m"] * metres if p and p.get("per_m") else None)
+        cost = None if cost is None else round(cost, 2)  # to the cent, so the totals add up
+        timber.append({"key": key, "cuts": ", ".join(f"{q} x {l} mm {u}" for u, l, q in uses),
+                       "buy": ", ".join(f"{q} x {s / 1000:.1f} m" for s, q in sorted(buy.items(), reverse=True)),
+                       "metres": metres, "waits": key in waits, "price": p, "cost": cost})
 
     def qty(*members):
         return sum(r[3] for r in list(bal_rows) + list(deck_rows) if r[0] in members)
 
     rails, posts, palings = qty("TopRail", "BottomRail"), qty("Post"), qty("Paling")
-    fixings = [
-        (f"M12 x {BOLT_LEN} bolt", n_bolts, "posts to the double joist, 2 each (MBIE Figure 4.8)", True),
-        ("M12 nut", n_bolts, "one per bolt", True),
-        (f"{WASHER:.0f}x{WASHER:.0f}x{WASHER_T:.0f} square washer", 2 * n_bolts, "under each bolt head and nut", True),
-        ("SPAX 10x200 screw", qty("New screw"), "new joists and nogs (SPAX sheet No. 4)", True),
-        ("100x3.75 nail", rails * 2 * RAIL_NAILS + posts * CAP_NAILS,
+    fixings = []
+    for fid, item, n, use, waits_on in [
+        ("bolt", f"M12 x {BOLT_LEN} bolt", n_bolts, "posts to the double joist, 2 each (MBIE Figure 4.8)", True),
+        ("nut", "M12 nut", n_bolts, "one per bolt", True),
+        ("washer", f"{WASHER:.0f}x{WASHER:.0f}x{WASHER_T:.0f} square washer", 2 * n_bolts,
+         "under each bolt head and nut", True),
+        ("spax", "SPAX 10x200 screw", qty("New screw"), "new joists and nogs (SPAX sheet No. 4)", True),
+        ("nail100", "100x3.75 nail", rails * 2 * RAIL_NAILS + posts * CAP_NAILS,
          f"rails to posts, {RAIL_NAILS} skewed at each end; cap to posts, {CAP_NAILS} into each (MBIE 4.2.7)", False),
-        ("60x3.15 nail", palings * 2 * PALING_NAILS,
+        ("nail60", "60x3.15 nail", palings * 2 * PALING_NAILS,
          f"palings, {PALING_NAILS} into each rail (MBIE 4.2.7). For 75 mm palings, pre-drill or use screws", False),
-        ("Screws for the corner block", "not decided", "block to both corner posts and up into both caps", False),
-        ("Fixings for the edge trim", f"{trim_pieces} pieces", "the trim left between the post cuts", True),
-        ("Fixings for the filler strip", "not decided", "filler strip to the new long-edge joist", True),
-    ]
+        ("block", "Screws for the corner block", None, "block to both corner posts and up into both caps", False),
+        ("trim", "Fixings for the edge trim", None, f"the {trim_pieces} pieces of trim left between the post cuts", True),
+        ("filler", "Fixings for the filler strip", None, "filler strip to the new long-edge joist", True),
+    ]:
+        p = prices.FIXINGS.get(fid)
+        packs = cost = None
+        if p and "price" in p:
+            packs = -(-n // p["pack"]) if n else 1
+            cost = packs * p["price"]
+        fixings.append({"id": fid, "item": item, "qty": "not decided" if n is None else n, "use": use,
+                        "waits": waits_on, "price": p, "packs": packs, "cost": cost})
+
+    extras = [dict(e, cost=e["price"]) for e in prices.EXTRAS]
+    priced = [r for r in timber + fixings + extras if r["cost"] is not None]
+    total = sum(r["cost"] for r in priced)
+    total_wait = sum(r["cost"] for r in timber + fixings if r["cost"] is not None and r["waits"])
+    unpriced = ([r["key"] for r in timber if r["cost"] is None]
+                + [r["item"].lower() for r in fixings if r["cost"] is None and not (r["price"] or {}).get("included")])
+    guessed = [r["key"] for r in timber if r["price"] and r["price"].get("estimate")]
 
     def yes(w):
         return "Yes" if w and wait else ""
@@ -264,59 +301,109 @@ def materials(bal_rows, deck_rows, n_bolts, trim_pieces):
     lines = [
         "# Materials",
         "",
-        "Generated by [build.py](build.py) from the models, so don't edit it by hand: change the",
-        "design and rerun the build. It lists only new parts, not the existing deck.",
+        "Generated by [build.py](build.py) from the models and [prices.py](prices.py), so don't edit",
+        "it by hand: change the design or the prices and rerun the build. It lists only new parts,",
+        "not the existing deck.",
         "",
     ]
     if wait:
         lines += [
             "**Don't buy anything yet.** SPAX or an engineer hasn't agreed the second",
             "joists (`STRENGTHENING_CONFIRMED` in [deck/build.py](../deck/build.py)).",
-            "The parts marked in the last column change if they don't.",
+            "The parts marked \"waits on the engineer\" change if they don't.",
             "",
         ]
     lines += [
+        "## Budget",
+        "",
+        f"About **{money(total)}** for the materials, at the prices below"
+        + (f", {money(total_wait)} of it for parts that wait on the engineer." if wait else "."),
+        f"Prices checked on the retailers' websites on {prices.CHECKED}, with no store chosen.",
+    ]
+    if guessed:
+        lines.append(f"Guessed, not found online: {', '.join(guessed)}.")
+    if unpriced:
+        lines.append(f"Not in the total: {', '.join(unpriced)}.")
+    lines += [
+        "Tools are budgeted separately in the [README](README.md#tools).",
+        "",
         "## Timber",
         "",
         "SG8, radiata pine treated H3.2; the palings may be SG6. See the",
         "[balustrade README](../balustrade/README.md).",
         "",
-        "| Buy | Cuts | Lengths to buy | Metres | Waits on the engineer |",
-        "|---|---|---|---|---|",
+        "| Buy | Cuts | Lengths to buy | Metres | Cost | Waits on the engineer |",
+        "|---|---|---|---|---|---|",
     ]
-    lines += [f"| {k} | {c} | {b} | {m:.1f} | {yes(w)} |" for k, c, b, m, w in timber]
+    lines += [f"| {r['key']} | {r['cuts']} | {r['buy']} | {r['metres']:.1f} | {money(r['cost'])} | {yes(r['waits'])} |"
+              for r in timber]
     lines += [
         "",
-        f"Buying lengths are placeholders: stock from {STOCK_LENGTHS[0] / 1000:.1f} to "
-        f"{STOCK_LENGTHS[-1] / 1000:.1f} m in 0.3 m steps, a {KERF:.0f} mm saw cut, and {END_TRIM:.0f} mm",
-        "off each end of each length. Check what the merchant stocks. The cap lengths",
-        "are to the long point of the mitre. Spares: "
+        f"Buying lengths assume stock from {STOCK_LENGTHS[0] / 1000:.1f} to {STOCK_LENGTHS[-1] / 1000:.1f} m "
+        f"in 0.6 m steps, unless the option below",
+        f"is sold only in some lengths, a {KERF:.0f} mm saw cut, and {END_TRIM:.0f} mm off each end "
+        "of each length.",
+        "The cap lengths are to the long point of the mitre. Spares: "
         + ", ".join(f"{q} {NAMES[m]}{'s' if q > 1 else ''}" for m, q in SPARES.items()) + ".",
         "",
         "## Fixings",
         "",
         "Type 304 stainless throughout, as MBIE 4.2.7 says for treated timber.",
         "",
-        "| Item | Quantity | For | Waits on the engineer |",
-        "|---|---|---|---|",
+        "| Item | Quantity | For | Buy | Cost | Waits on the engineer |",
+        "|---|---|---|---|---|---|",
     ]
-    lines += [f"| {i} | {q} | {f} | {yes(w)} |" for i, q, f, w in fixings]
+    for r in fixings:
+        p = r["price"] or {}
+        buy = p.get("included", f"{r['packs']} x {p['pack']}" if r["packs"] and p["pack"] > 1
+                    else f"{r['packs']}" if r["packs"] else "")
+        lines.append(f"| {r['item']} | {r['qty']} | {r['use']} | {buy} | {money(r['cost'])} | {yes(r['waits'])} |")
+    lines += [
+        "",
+        "## Where to buy",
+        "",
+        "One option for each, and other prices seen. Most timber is from Bunnings, the only one of",
+        "the four that shows timber prices without a store chosen. PlaceMakers shows timber as",
+        "\"POA\" until you choose a store, Mitre 10 hides some prices until you do, and Carters",
+        "shows its catalogue only to trade account holders: ask a branch for an estimate.",
+        "",
+        "| Item | Option | Price | Other prices seen | Notes |",
+        "|---|---|---|---|---|",
+    ]
+    for r in timber:
+        p = r["price"]
+        if not p:
+            lines.append(f"| {r['key']} | not found | | | |")
+            continue
+        price = (", ".join(f"{money(v)} for {k / 1000:.1f} m" for k, v in sorted(p["lengths"].items()))
+                 if p.get("lengths") else f"{money(p['per_m'])}/m" + (" (guess)" if p.get("estimate") else ""))
+        lines.append(f"| {r['key']} | {option(p)} | {price} | {p.get('others', '')} | {p.get('note', '')} |")
+    for r in fixings:
+        p = r["price"]
+        if not p or p.get("included"):
+            continue
+        pack = f"pack of {p['pack']}" if p["pack"] > 1 else "each"
+        if r["id"].startswith("nail"):
+            pack = f"box of about {p['pack']}"
+        lines.append(f"| {r['item']} | {option(p)} | {money(p['price'])} {pack} | {p.get('others', '')} "
+                     f"| {p.get('note', '')} |")
+    for e in extras:
+        lines.append(f"| {e['item']} | {option(e)} | {money(e['price'])} | {e.get('others', '')} | {e.get('note', '')} |")
     lines += [
         "",
         "## Also",
         "",
-        "- Preservative for the cut ends of treated timber. Ask the merchant what suits",
-        "  their timber.",
-        "- Stain or paint, if you want a finish.",
+        "- Stain or paint, if you want a finish. Not priced.",
         "- A length of the edge trim's material, 90x30 in the model. Moving the long",
         "  edge's trim out 45 mm leaves the short edge's trim 45 mm short at the",
-        "  corner, and old trim can break coming off.",
+        "  corner, and old trim can break coming off. Not priced: what it's made of",
+        "  isn't recorded.",
         "",
         "Tools are listed in the [README](README.md#tools).",
     ]
     with open(MATERIALS, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
-    return timber
+    return timber, total
 
 
 def main():
@@ -380,7 +467,7 @@ def main():
 
     n_bolts = 2 * len([f for f in fixings if f["a"] is not None])
     trim_pieces = len(shapes["Trim_Long"].Solids) + len(shapes["Trim_Short"].Solids)
-    timber = materials(bal.cut_list(bal_parts, joint), deck.cut_list(deck_parts), n_bolts, trim_pieces)
+    timber, total = materials(bal.cut_list(bal_parts, joint), deck.cut_list(deck_parts), n_bolts, trim_pieces)
 
     print(f"Joist centres: {'measured' if measured else 'PLACEHOLDER, not measured'}")
     print(f"Bolts: {n_bolts} x M12 x {BOLT_LEN} "
@@ -398,8 +485,9 @@ def main():
     for fx in fixings:
         print(f"  {fx['post']:12} {fx['trim_cut'][0]:7.0f} to {fx['trim_cut'][1]:.0f} mm")
     print(f"Timber to buy (all of {os.path.relpath(MATERIALS, ROOT)}):")
-    for key, _, buy, _, _ in timber:
-        print(f"  {key:12} {buy}")
+    for r in timber:
+        print(f"  {r['key']:12} {r['buy']}")
+    print(f"Materials budget: ${total:,.2f}")
 
     posts = [shapes[f["post"]] for f in fixings]
     trims = [shapes["Trim_Long"], shapes["Trim_Short"]]
