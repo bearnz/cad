@@ -52,7 +52,8 @@ higher.
 | Filler strip, 45x30, 5245 mm | Over the new long-edge joist, level with the boards |
 
 Confirm with SPAX or an engineer before building, then set
-`STRENGTHENING_CONFIRMED`:
+`STRENGTHENING_CONFIRMED`. The questions for them are in the
+[engineer brief](../deck_with_balustrade/ENGINEER_BRIEF.md), including:
 
 - whether the existing joist can be one of the pair, and whether the new one can
   go inside it on the short edge;
