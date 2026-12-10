@@ -17,7 +17,8 @@ The design is based on MBIE's timber barrier for houses: paragraph 4.2.7 of
 [*Guidance on Barrier Design*](https://www.building.govt.nz/assets/Uploads/building-code-compliance/b-stability/b1-structure/guidance-on-barrier-design/barrier-design-guidance.pdf)
 (March 2012). It has:
 
-- 90x90 posts bolted to the outside face of the edge joists;
+- posts bolted to the outside face of the edge joists: **88x88**, the size
+  SG8 posts are sold in, where 4.2.7 has 90x90;
 - 90x45 top and bottom rails between the posts;
 - **75x25** vertical palings on the deck-side face of the rails, so the rails
   aren't footholds. 4.2.7 uses 125x25; see below.
@@ -25,7 +26,7 @@ The design is based on MBIE's timber barrier for houses: paragraph 4.2.7 of
 
 Two posts straddle the corner, one on each joist face. Each is set back from
 the corner, so a gap is left between them, and the cap rails run on over the
-gap and meet on a 45° mitre at the corner. Under the mitre, a 90x90x90 post
+gap and meet on a 45° mitre at the corner. Under the mitre, a 90 mm long post
 offcut sits between the two corner posts at top-rail height. It's fixed to
 both posts and screwed up into both caps, so it supports the joint.
 
@@ -114,15 +115,15 @@ and not a design check:
 | Item | Value |
 |---|---|
 | Barrier height | 1000 mm, top of cap above the deck surface |
-| Posts | 10 posts, 90x90, 1175 mm long: 220 mm below the deck surface, so the bottom is flush with the bottom of the new 190 mm joists (MBIE Figure 4.8) |
+| Posts | 10 posts, 88x88, 1175 mm long: 220 mm below the deck surface, so the bottom is flush with the bottom of the new 190 mm joists (MBIE Figure 4.8) |
 | Gap margin | Gaps designed at least 5 mm under the 100 mm limit (`GAP_MARGIN`), for a more open look |
-| Corner | Each corner post 64.0 mm back from the deck corner; 90.5 mm diagonal opening between them |
-| Long run | 7 posts, 6 bays at 842 mm centres, 4 palings per bay, 90.3 mm gaps |
-| Short run | 3 posts, 2 bays at 843 mm centres, 4 palings per bay, 90.5 mm gaps |
+| Corner | Each corner post 64.4 mm back from the deck corner; 91.1 mm diagonal opening between them |
+| Long run | 7 posts, 6 bays at 842 mm centres, 4 palings per bay, 90.8 mm gaps |
+| Short run | 3 posts, 2 bays at 843 mm centres, 4 palings per bay, 91.1 mm gaps |
 | Rails | 90x45 on edge, behind the palings. The bottom rail is 50 mm above the deck, with its top at 140 mm; the top rail sits under the cap. |
 | Palings | 75x25, 905 mm long (from the underside of the bottom rail to the cap), 32 in total. About 60% of each bay is open. |
-| Cap | 140x45, 5319 mm and 1954 mm (to the long point), each with a 45° mitre at the corner end |
-| Corner block | 90x90x90 post offcut under the mitre, touching both corner posts and both caps (checked) |
+| Cap | 140x45, 5318 mm and 1953 mm (to the long point), each with a 45° mitre at the corner end |
+| Corner block | 90 mm long post offcut under the mitre, touching both corner posts and both caps (checked) |
 
 ## Not decided or not checked yet
 
@@ -141,8 +142,8 @@ and not a design check:
   its corner post to the mitre, and the block is what carries that. Screw the
   block to both corner posts and up into both caps, either side of the mitre.
   Keep the screws clear of the mitre faces so they don't split the points.
-- **Little room for timber movement.** The widest gap is 90.5 mm against the
-  100 mm limit, about 10 mm of margin. A paling that shrinks, cups or is fixed
+- **Little room for timber movement.** The widest gap is 91.1 mm against the
+  100 mm limit, about 9 mm of margin. A paling that shrinks, cups or is fixed
   slightly off its mark eats into that. Set out the palings with a spacer
   block, and check the gaps after the timber has dried.
 - **Editions.** The guide is from 2012 and cites NZS 3602:2003 and
