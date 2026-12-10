@@ -10,13 +10,13 @@ The parts marked "waits on the engineer" change if they don't.
 
 ## Budget
 
-About **$2,844.48** for the materials, at the prices below, $2,226.77 of it for parts that wait on the engineer.
+About **$2,859.68** for the materials, at the prices below, $2,241.97 of it for parts that wait on the engineer.
 Prices checked on the retailers' websites on 6 December 2026, with no store chosen.
 Guessed, not found online: 75x25.
 Not in the total: screws for the corner block.
 
 With the tools in the [README](README.md#tools), $1,488.64 if you own none of them, the approximate
-total is **about $4,300** ($4,333.12).
+total is **about $4,300** ($4,348.32).
 
 ## Timber
 
@@ -44,7 +44,7 @@ Type 304 stainless throughout, as MBIE 4.2.7 says for treated timber.
 |---|---|---|---|---|---|
 | M12 x 210 bolt | 20 | posts to the double joist, 2 each (MBIE Figure 4.8) | 20 | $156.40 | Yes |
 | M12 nut | 20 | one per bolt | Comes with the bolt. |  | Yes |
-| 50x50x3 square washer | 40 | under each bolt head and nut | 40 | $150.40 | Yes |
+| 50x50x3 square washer | 40 | under each bolt head and nut | 40 | $165.60 | Yes |
 | SPAX 10x200 A4 countersunk screw | 48 | new joists and nogs, into 6 mm pilot holes (SPAX sheet No. 4) | 48 | $890.40 | Yes |
 | SPAX 180 mm Delta-Seal washer-head screw | 24 | temporary clamps, one per joist end and two per nog, taken out after (SPAX sheet No. 4) | 1 x 25 | $106.00 | Yes |
 | 100x3.75 nail | 168 | rails to posts, 4 skewed at each end; cap to posts, 4 into each (MBIE 4.2.7) | 1 x 200 | $108.46 |  |
@@ -69,7 +69,7 @@ shows its catalogue only to trade account holders: ask a branch for an estimate.
 | 90x30 decking, cut down its length | [bbi Kwila Crown Profile Decking](https://www.mitre10.co.nz/shop/search?q=hardwood%20decking), Mitre 10 | $22.69/m | Other hardwood decking at Mitre 10 needs a store for a price. | Size not listed. Most hardwood decking is 19 mm thick, and the deck's boards are about 30: measure them, and match the species. |
 | 190x45 | [190 x 45mm SG8 H3.2 KD Treated Radiata Timber Framing](https://www.bunnings.co.nz/190-x-45mm-sg8-h3-2-kd-treated-radiata-timber-framing-6m_p0616565), Bunnings | $21.89/m | Bunnings green 4.8 m $18.02/m. |  |
 | M12 x 210 bolt | [Zenith M12 x 220mm 316 Stainless Steel Hex Head Bolt And Nut](https://www.bunnings.co.nz/zenith-m12-x-220mm-316-stainless-steel-hex-head-bolt-and-nut_p0244020), Bunnings | $7.82 each | Bunnings M12 x 1 m stainless threaded rod $20.27, and nuts $1.25 each. | 10 mm longer than needed. Comes with its nut. |
-| 50x50x3 square washer | [Zenith M16 x 50 x 50 x 3mm 316 Stainless Steel Square Washer](https://www.bunnings.co.nz/zenith-m16-x-50-x-50-x-3mm-316-stainless-steel-square-washer_p0251321), Bunnings | $3.76 each | Bunnings M12 x 50 x 3mm galvanised square washer $0.82. | No stainless M12 size found, so the hole is loose on the bolt. The galvanised M12 ones fit, but aren't stainless. |
+| 50x50x3 square washer | [ECKO Square Washer SS Stainless Steel T316 grade M12 50mm](https://www.placemakers.co.nz/online/fastenings-general-hardware/fastenings/bolts-nut/square-washers/square-washer-ss-stainless-steel-t316-grade-m12-50mm-sold-as-per-each-washer/p/4500692), PlaceMakers | $4.14 each | Bunnings has stainless only in M16 (Zenith 50 x 50 x 3mm, $3.76), loose on an M12 bolt, and galvanised M12 at $0.82. | 50 x 3 mm, part WSQA4M12503-1. Price seen 11 December 2026. |
 | SPAX 10x200 A4 countersunk screw | [SPAX A4/316 Countersunk Screw 10 x 200mm Full Thread Single Sell](https://www.placemakers.co.nz/online/fastenings-general-hardware/fastenings/wood-screws/washer-head/a4316-countersunk-screw-10-x-200mm-full-thread-single-sell/p/4525331), PlaceMakers | $18.55 each | PlaceMakers box $909.35, quantity not shown. | SPAX part 1208001002000, the screw sheet No. 4 lists. T50 drive. Price seen 11 December 2026. |
 | SPAX 180 mm Delta-Seal washer-head screw | [SPAX Timber Construction Washer Head Screws D: 10mm, L: 180mm (Delta-Seal)](https://www.mitre10.co.nz/shop/spax-timber-construction-washer-head-screws-d-10mm-l-180mm/p/341757), Mitre 10 | $106.00 pack of 25 | PlaceMakers $143.76 a box of the same screw. | Temporary: sheet No. 4 clamps the plies with one while the A4 screws go in, then takes it out. Each can be reused a couple of times. Price seen 11 December 2026. |
 | 100x3.75 nail | [ECKO Nail Stainless Steel T316 Jolt Head Annular Grooved 100 x 4.00mm 2kg](https://www.placemakers.co.nz/online/search?q=stainless%20steel%20jolt%20head%20nails), PlaceMakers | $108.46 box of about 200 | Mitre 10 $129 for the same 2 kg box. Bunnings had none. | 4.0 mm, the nearest stainless size to MBIE's 3.75. |

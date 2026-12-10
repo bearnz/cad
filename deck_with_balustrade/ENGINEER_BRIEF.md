@@ -108,11 +108,8 @@ Most important first.
    4.2.7.2 says to position posts as in NZS 3604 Figure 7.10(c), which we
    haven't read. Does the layout need to change?
 6. **The short edge's nogs:** their spacing (400 is a placeholder) and fixing.
-7. **Hardware,** all of it to be stainless in treated timber (4.2.7):
-   - The only stainless 50x50x3 square washers found are for M16, so their
-     hole is loose on an M12 bolt. Galvanised M12 ones fit. Which?
-   - The posts available are 88x88, not 90x90. That puts the corner posts'
-     bolts 32 mm from the post's side rather than 33. Acceptable?
+7. **Post size.** The posts available are 88x88, not 90x90. That puts the
+   corner posts' bolts 32 mm from the post's side rather than 33. Acceptable?
 8. **The palings.** 75x25 rather than 4.2.7's 125x25, so 4.2.7 no longer
    covers the infill's strength. The
    [balustrade README](../balustrade/README.md#rules-it-is-built-to) has a
