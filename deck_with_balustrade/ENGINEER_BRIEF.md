@@ -35,16 +35,17 @@ To fill in or attach. They're left out of this file because the repo is public.
 - **Runs:** 5204 mm along the long edge (7 posts, 842 mm centres) and 1839 mm
   along the short edge (3 posts, 843 mm centres), meeting at an outside corner.
   The two corner posts are each set back 64 mm from the corner, and the caps
-  meet over them on a 45° mitre, supported by a 90x90 block between the posts.
-- **Departs from 4.2.7:** 75x25 palings instead of 125x25, at 90 mm gaps.
+  meet over them on a 45° mitre, supported by a block of post between them.
+- **Departs from 4.2.7:** 75x25 palings instead of 125x25, at 91 mm gaps,
+  and 88x88 posts instead of 90x90.
 - **Post fixing,** as 4.2.7.2 and Figure 4.8: each post bolted to the outside
   face of the double joist with two M12 bolts through the post and both plies,
   with 50x50x3 washers under the head and nut. The bolts are 25 mm below the
   top and 25 mm above the bottom of the new 190 mm joist, 140 mm apart, and the
-  post's bottom is flush with that joist's bottom. Grip 186 mm, so M12 x 210
+  post's bottom is flush with that joist's bottom. Grip 184 mm, so M12 x 200
   bolts, 20 in all.
 - **Bolt positions:** at the post's centre, except the two corner posts, whose
-  bolts move 8 mm (long edge) and 12 mm (short edge) away from the corner so
+  bolts move 9 mm (long edge) and 12 mm (short edge) away from the corner so
   their nuts clear each other inside the corner. No bolt centre is closer than
   30 mm to the side of its post.
 
@@ -108,8 +109,9 @@ Most important first.
    4.2.7.2 says to position posts as in NZS 3604 Figure 7.10(c), which we
    haven't read. Does the layout need to change?
 6. **The short edge's nogs:** their spacing (400 is a placeholder) and fixing.
-7. **Post size.** The posts available are 88x88, not 90x90. That puts the
-   corner posts' bolts 32 mm from the post's side rather than 33. Acceptable?
+7. **Post size.** 4.2.7 has 90x90 posts, but SG8 posts are sold 88x88, so the
+   design uses 88x88. The corner posts' bolts end up 35 mm (long edge) and
+   32 mm (short edge) from the post's side. Acceptable?
 8. **The palings.** 75x25 rather than 4.2.7's 125x25, so 4.2.7 no longer
    covers the infill's strength. The
    [balustrade README](../balustrade/README.md#rules-it-is-built-to) has a

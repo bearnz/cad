@@ -43,9 +43,10 @@ MBIE_BOTTOM_RAIL_TOP_MAX = 150.0
 # MBIE Guidance on Barrier Design (March 2012), 4.2.7: radiata H3.2, SG8 wet,
 # palings may be SG6. 90x90 posts, 90x45 handrail and rails, 125x25 palings.
 # This design departs from 4.2.7 by using 75x25 palings, which the guide
-# treats as other infill needing specific design. The fall is under 1 m, so
+# treats as other infill needing specific design, and 88x88 posts, the size
+# SG8 posts are sold in. The fall is under 1 m, so
 # F4 doesn't require this barrier; see the README.
-POST = 90.0  # square post
+POST = 88.0  # square post: 88x88 is what's sold, where 4.2.7 has 90x90
 RAIL_W, RAIL_H = 45.0, 90.0  # top and bottom rails, on edge between the posts
 CAP_W, CAP_T = 140.0, 45.0  # cap rail (the handrail), laid flat over the posts and top rail
 PALING_W, PALING_T = 75.0, 25.0  # vertical palings fixed to one face of the rails

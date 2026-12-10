@@ -34,14 +34,14 @@ MITRE10 = "https://www.mitre10.co.nz"
 PLACEMAKERS = "https://www.placemakers.co.nz"
 
 TIMBER = {
-    "90x90": {
+    "88x88": {
         "retailer": "Bunnings",
         "product": "88 x 88mm SG8 H4 KD Premium Timber Post",
         "url": f"{BUNNINGS}/88-x-88mm-x-3-0m-sg8-h4-kd-premium-timber-post_p8423175",
         "lengths": {1800: 54.96, 3000: 91.58},
         "others": "No 88x88 SG8 posts with a price at Mitre 10. PlaceMakers Mt Wellington: none in SG8; "
                   "Prolam 88x88 H4 glulam landscaping post $130.79 for 3.0 m.",
-        "note": "Sold in 1.8 and 3.0 m, special order. 88 mm, where the model has 90.",
+        "note": "Sold in 1.8 and 3.0 m, special order.",
     },
     "90x45": {
         "retailer": "Bunnings",
@@ -95,7 +95,7 @@ FIXINGS = {
         "url": f"{BUNNINGS}/zenith-m12-x-220mm-316-stainless-steel-hex-head-bolt-and-nut_p0244020",
         "pack": 1, "price": 7.82,
         "others": "Bunnings M12 x 1 m stainless threaded rod $20.27, and nuts $1.25 each.",
-        "note": "10 mm longer than needed. Comes with its nut.",
+        "note": "20 mm longer than needed. Comes with its nut.",
     },
     "nut": {"included": "Comes with the bolt."},
     "washer": {

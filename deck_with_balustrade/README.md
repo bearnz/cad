@@ -9,7 +9,7 @@ both from their own scripts, so a change to either shows up here.
 From MBIE's *Guidance on Barrier Design* (March 2012), 4.2.7.2 and
 Figure 4.8:
 
-- Each 90x90 post is fixed to the **double** joist behind it with **two M12
+- Each 88x88 post is fixed to the **double** joist behind it with **two M12
   bolts**: through the post and both plies, with a 50x50x3 washer under the
   head and the nut. Heads and nuts aren't countersunk.
 - One bolt is 25 mm below the top of the joist and the other 25 mm above its
@@ -32,8 +32,8 @@ of trim left needs its own fixings, including the short piece at the corner.
 Don't cut until the strengthening is confirmed (below). On the long edge the
 trim comes off and goes back over the new joist.
 
-With a double joist the bolts go through 186 mm: the post, two 45 mm plies and
-two washers. With a nut and two threads showing, that's **M12 x 210** bolts, 20
+With a double joist the bolts go through 184 mm: the post, two 45 mm plies and
+two washers. With a nut and two threads showing, that's **M12 x 200** bolts, 20
 of them. **Don't buy them yet**: the second joist isn't confirmed. The length is rounded up to 10 mm; check what the merchant stocks. Use Type 304
 stainless in treated timber (4.2.7, see the balustrade README).
 
@@ -82,7 +82,7 @@ doesn't fail the build, so **a passing build isn't a go-ahead to build**.
 confirms it.
 
 **Everything fits.** All ten posts have a bolt position. Eight are at the post's
-centre. The two corner posts' bolts move 8 mm and 12 mm off-centre, away from
+centre. The two corner posts' bolts move 9 mm and 12 mm off-centre, away from
 the corner, because both runs' nuts meet in the inside corner of the framing.
 Moving every joist 10 mm either way, the accuracy of the measurements, still
 passes.
