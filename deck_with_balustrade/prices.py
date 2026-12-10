@@ -93,13 +93,14 @@ FIXINGS = {
     },
     "nut": {"included": "Comes with the bolt."},
     "washer": {
-        "retailer": "Bunnings",
-        "product": "Zenith M16 x 50 x 50 x 3mm 316 Stainless Steel Square Washer",
-        "url": f"{BUNNINGS}/zenith-m16-x-50-x-50-x-3mm-316-stainless-steel-square-washer_p0251321",
-        "pack": 1, "price": 3.76,
-        "others": "Bunnings M12 x 50 x 3mm galvanised square washer $0.82.",
-        "note": "No stainless M12 size found, so the hole is loose on the bolt. "
-                "The galvanised M12 ones fit, but aren't stainless.",
+        "retailer": "PlaceMakers",
+        "product": "ECKO Square Washer SS Stainless Steel T316 grade M12 50mm",
+        "url": f"{PLACEMAKERS}/online/fastenings-general-hardware/fastenings/bolts-nut/square-washers/"
+               "square-washer-ss-stainless-steel-t316-grade-m12-50mm-sold-as-per-each-washer/p/4500692",
+        "pack": 1, "price": 4.14,
+        "others": "Bunnings has stainless only in M16 (Zenith 50 x 50 x 3mm, $3.76), loose on an M12 bolt, "
+                  "and galvanised M12 at $0.82.",
+        "note": "50 x 3 mm, part WSQA4M12503-1. Price seen 11 December 2026.",
     },
     "spax": {
         "retailer": "PlaceMakers",

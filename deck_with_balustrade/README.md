@@ -110,9 +110,9 @@ screws per post instead, which isn't modelled. Ask which to use.
 
 ## Cost
 
-Approximate total: **about $4,300** ($4,333.12), if you buy every tool below.
+Approximate total: **about $4,300** ($4,348.32), if you buy every tool below.
 
-- Materials: $2,844.48, itemised in [MATERIALS.md](MATERIALS.md).
+- Materials: $2,859.68, itemised in [MATERIALS.md](MATERIALS.md).
 - Tools: $1,488.64, below. Leave out the ones you already own.
 
 Prices from the retailers' websites on 6 December 2026, with no store chosen. Don't buy the
