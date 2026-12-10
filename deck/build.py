@@ -56,7 +56,7 @@ JOIST_CENTRES = [400.0 * i + JOIST_T / 2 for i in range(1, 15)]
 TRIM_T, TRIM_H = 30.0, 90.0
 
 # --- Proposed strengthening (new timber and screws) ------------------------
-# SPAX sheet No. 4: a double boundary joist, with 2 x SPAX 10x200 through both
+# SPAX sheet No. 4: a double boundary joist, with 2 x SPAX 10x200 A4 through both
 # plies into each joist end and nog, 20 mm from the joist's top and bottom, at
 # 15 degrees towards its middle. Nogs also get 2 from the next joist's far side.
 SCREW_D, SCREW_LEN, SCREW_EDGE, SCREW_ANGLE = 10.0, 200.0, 20.0, 15.0
