@@ -249,7 +249,8 @@ def write_tools(materials_total):
         f"- Materials: {money(materials_total)}, itemised in [MATERIALS.md](MATERIALS.md).",
         f"- Tools: {money(total)}, below. Leave out the ones you already own.",
         "",
-        f"Prices from the retailers' websites on {prices.CHECKED}, with no store chosen. Don't buy the",
+        f"Prices from the retailers' websites from {prices.CHECKED}: PlaceMakers' timber at",
+        f"its {prices.STORE} store, the rest with no store chosen. Don't buy the",
         "materials until the engineer has agreed the strengthening. MATERIALS.md says what's guessed",
         "and what isn't priced.",
         "",
@@ -386,7 +387,8 @@ def materials(bal_rows, deck_rows, n_bolts, trim_pieces):
         "",
         f"About **{money(total)}** for the materials, at the prices below"
         + (f", {money(total_wait)} of it for parts that wait on the engineer." if wait else "."),
-        f"Prices checked on the retailers' websites on {prices.CHECKED}, with no store chosen.",
+        f"Prices checked on the retailers' websites from {prices.CHECKED}: PlaceMakers' timber at",
+        f"its {prices.STORE} store, the rest with no store chosen.",
     ]
     if guessed:
         lines.append(f"Guessed, not found online: {', '.join(guessed)}.")
@@ -433,10 +435,11 @@ def materials(bal_rows, deck_rows, n_bolts, trim_pieces):
         "",
         "## Where to buy",
         "",
-        "One option for each, and other prices seen. Most timber is from Bunnings, the only one of",
-        "the four that shows timber prices without a store chosen. PlaceMakers shows timber as",
-        "\"POA\" until you choose a store, Mitre 10 hides some prices until you do, and Carters",
-        "shows its catalogue only to trade account holders: ask a branch for an estimate.",
+        "One option for each, and other prices seen. Most timber is from Bunnings, which shows",
+        "timber prices without a store chosen and was the cheapest for the framing and posts.",
+        f"PlaceMakers shows timber as \"POA\" until you choose a store: its prices are from its {prices.STORE} store.",
+        "Mitre 10 hides some prices until you choose a store, and Carters shows its catalogue only",
+        "to trade account holders: ask a branch for an estimate.",
         "",
         "| Item | Option | Price | Other prices seen | Notes |",
         "|---|---|---|---|---|",
