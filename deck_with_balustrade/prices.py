@@ -1,13 +1,14 @@
 """Where to buy each material, and what it cost, for MATERIALS.md.
 
-Checked on the retailers' websites on 6 December 2026, with no store chosen,
-so these are the prices each site shows nationally. They change, and a store
-or a trade account may price differently.
+Checked on the retailers' websites from 6 to 11 December 2026. Most are the
+prices each site shows with no store chosen. They change, and a store or a
+trade account may price differently.
 
 - Bunnings shows prices without a store, so most options are from there.
 - Mitre 10 shows some prices without a store and hides others.
 - PlaceMakers shows fixings' prices, but timber is "POA" until you choose a
-  store.
+  store. Its timber prices here are from its STORE store, chosen on 11 December 2026 as
+  a typical Auckland branch; others may differ.
 - Carters shows its catalogue only to trade account holders. Ask a branch for
   an estimate.
 
@@ -25,7 +26,8 @@ FIXINGS is keyed by the ids in build.py's fixings list. `price` is per pack of
 steel volume). Without a quantity, one pack is priced.
 """
 
-CHECKED = "6 December 2026"
+CHECKED = "6 to 11 December 2026"
+STORE = "Mt Wellington (Auckland)"  # the PlaceMakers store its timber prices are from
 
 BUNNINGS = "https://www.bunnings.co.nz"
 MITRE10 = "https://www.mitre10.co.nz"
@@ -37,7 +39,8 @@ TIMBER = {
         "product": "88 x 88mm SG8 H4 KD Premium Timber Post",
         "url": f"{BUNNINGS}/88-x-88mm-x-3-0m-sg8-h4-kd-premium-timber-post_p8423175",
         "lengths": {1800: 54.96, 3000: 91.58},
-        "others": "No 88x88 SG8 posts with a price at Mitre 10; PlaceMakers POA.",
+        "others": "No 88x88 SG8 posts with a price at Mitre 10. PlaceMakers Mt Wellington: none in SG8; "
+                  "Prolam 88x88 H4 glulam landscaping post $130.79 for 3.0 m.",
         "note": "Sold in 1.8 and 3.0 m, special order. 88 mm, where the model has 90.",
     },
     "90x45": {
@@ -45,38 +48,41 @@ TIMBER = {
         "product": "90 x 45mm SG8 H3.2 KD Treated Radiata Timber Framing",
         "url": f"{BUNNINGS}/search/products?q=90%20x%2045mm%20SG8%20H3.2%20KD",
         "per_m": 10.26,
-        "others": "Mitre 10 $10.51/m (Radiata SG8 H3.2 Dry 100 x 50mm). PlaceMakers POA, in 3.6 to 6.0 m.",
+        "others": "Mitre 10 $10.51/m (Radiata SG8 H3.2 Dry 100 x 50mm). PlaceMakers Mt Wellington $11.87/m, "
+                  "or $10.37/m wet.",
     },
     "140x45": {
         "retailer": "Bunnings",
         "product": "140 x 45mm SG8 H3.2 KD Treated Radiata Timber Framing",
         "url": f"{BUNNINGS}/140-x-45mm-sg8-h3-2-kd-treated-radiata-timber-framing-6m_p0616343",
         "per_m": 16.48,
-        "others": "Bunnings green (wet) $11.82/m, which shrinks as it dries.",
+        "others": "Bunnings green (wet) $11.82/m, which shrinks as it dries. PlaceMakers Mt Wellington "
+                  "$19.38/m, or $13.77/m wet.",
     },
     "75x25": {
         "retailer": "PlaceMakers",
         "product": "Radiata Rough Sawn Merch Grade Timber H3.2 CCA Treated 75 x 25mm",
-        "url": f"{PLACEMAKERS}/online/search?q=75%20x%2025%20H3.2",
-        "per_m": 3.90,
-        "estimate": True,
+        "url": f"{PLACEMAKERS}/online/timber-plywood/non-structural-timber-all-grades/nst-merch-boxing-battens/"
+               "nst-merch-treated-wet/radiata-rough-sawn-merch-grade-timber-h32-cca-treated-75-x-25mm/p/1354703",
+        "per_m": 3.50,
         "others": "None at Bunnings, and Mitre 10's search found none.",
-        "note": "POA online. The price is a guess: Bunnings' 150x25 H3.2 palings are $3.90/m. "
-                "Merchant grade, where MBIE allows SG6 at least: ask.",
+        "note": "At PlaceMakers Mt Wellington, in stock, 11 December 2026. Non-structural merchant grade, "
+                "sold wet, where MBIE allows SG6 at least: ask.",
     },
     "190x45": {
         "retailer": "Bunnings",
         "product": "190 x 45mm SG8 H3.2 KD Treated Radiata Timber Framing",
         "url": f"{BUNNINGS}/190-x-45mm-sg8-h3-2-kd-treated-radiata-timber-framing-6m_p0616565",
         "per_m": 21.89,
-        "others": "Bunnings green 4.8 m $18.02/m.",
+        "others": "Bunnings green 4.8 m $18.02/m. PlaceMakers Mt Wellington $27.72/m, or $18.39/m wet.",
     },
     "90x30 decking, cut down its length": {
         "retailer": "Mitre 10",
         "product": "bbi Kwila Crown Profile Decking",
         "url": f"{MITRE10}/shop/search?q=hardwood%20decking",
         "per_m": 22.69,
-        "others": "Other hardwood decking at Mitre 10 needs a store for a price.",
+        "others": "Other hardwood decking at Mitre 10 needs a store for a price. PlaceMakers Mt Wellington: "
+                  "kwila 90 x 19mm $10.28/m, and other hardwoods 19 to 22 mm thick.",
         "note": "Size not listed. Most hardwood decking is 19 mm thick, and the deck's boards are "
                 "about 30: measure them, and match the species.",
     },
