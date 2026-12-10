@@ -87,7 +87,7 @@ the corner, because both runs' nuts meet in the inside corner of the framing.
 Moving every joist 10 mm either way, the accuracy of the measurements, still
 passes.
 
-The posts are fixed with MBIE's two M12 bolts. SPAX's sheet uses four 10x200
+The posts are fixed with MBIE's two M12 bolts. SPAX's sheet uses four 10x200 A4
 screws per post instead, which isn't modelled. Ask which to use.
 
 ## Not checked yet
@@ -110,10 +110,10 @@ screws per post instead, which isn't modelled. Ask which to use.
 
 ## Cost
 
-Approximate total: **about $3,400** ($3,396.91), if you buy every tool below.
+Approximate total: **about $4,300** ($4,333.12), if you buy every tool below.
 
-- Materials: $2,161.92, itemised in [MATERIALS.md](MATERIALS.md).
-- Tools: $1,234.99, below. Leave out the ones you already own.
+- Materials: $2,844.48, itemised in [MATERIALS.md](MATERIALS.md).
+- Tools: $1,488.64, below. Leave out the ones you already own.
 
 Prices from the retailers' websites on 6 December 2026, with no store chosen. Don't buy the
 materials until the engineer has agreed the strengthening. MATERIALS.md says what's guessed
@@ -125,7 +125,7 @@ A starting list, not from the model or the guide. Each has one option and its pr
 They're mostly from Bunnings, which shows prices without a store. Mitre 10 was checked
 for the power tools only, and PlaceMakers and Carters weren't checked for tools.
 
-**$1,234.99 if you have none of them**, $706.00 of that for the 4 power tools. Skip
+**$1,488.64 if you have none of them**, $706.00 of that for the 4 power tools. Skip
 what you already own, and consider hiring or borrowing the mitre saw.
 
 ### Measuring and marking
@@ -138,7 +138,7 @@ what you already own, and consider hiring or borrowing the mitre saw.
 | Level, 1200 mm | [Stanley 1200mm High Impact ABS Resin Spirit Level](https://www.bunnings.co.nz/stanley-1200mm-high-impact-abs-resin-spirit-level_p5660383) | $26.50 | Stabila Type 96 1200mm $147.50 |
 | Post level | [Empire Post and Pipe Level](https://www.bunnings.co.nz/empire-post-and-pipe-level_p5663817) | $14.99 |  |
 | String line | [Trojan 100m Brickline Pink](https://www.bunnings.co.nz/trojan-100m-brickline-pink_p0777815) | $10.98 |  |
-| Sliding bevel, for SPAX's 15 degrees | [Trojan 250mm Sliding Bevel](https://www.bunnings.co.nz/trojan-250mm-sliding-bevel_p0913298) | $19.98 | Craftright 190mm $5.48 |
+| Guide for SPAX's 15 degree pilot holes | [SPAX Boundary Joist Pre-Drill Guide 15 Degree](https://www.placemakers.co.nz/online/fastenings-general-hardware/fastenings/wood-screws/washer-head/boundary-joist-pre-drill-guide-15-degree/p/4524824) | $131.23 | Sheet No. 4 says to use it. By hand instead: Bunnings Trojan 250mm sliding bevel $19.98. Seen 11 December |
 | Spacer block for the paling gaps | An offcut, cut to 90 mm | $0.00 |  |
 
 ### Cutting
@@ -157,7 +157,8 @@ what you already own, and consider hiring or borrowing the mitre saw.
 |---|---|---|---|
 | Drill and impact driver | [Ryobi 18V ONE+ Hammer Drill & Impact Driver Kit (in store only)](https://www.bunnings.co.nz/ryobi-18v-one-hammer-drill-impact-driver-kit_p0539752) | $209.00 | Mitre 10: Stanley V20 2-piece kit $213, DeWALT 18V XR 2-piece $299 |
 | Auger bit for the M12 bolts | [Diablo 13 x 445mm Auger Bit](https://www.bunnings.co.nz/diablo-13-x-445mm-auger-bit_p0356847) | $54.87 | Diablo 12 x 445mm $52.38; Sutton 500 x 13mm $83.34. Ask the engineer the hole size |
-| T50 bit for the SPAX screws | Not found on the four sites: ask where you buy the screws |  |  |
+| T50 bit for the SPAX screws | [SPAX T-Star Plus Driver Bit T-50 35mm Single](https://www.placemakers.co.nz/online/tools/power-tool-accessories/screwdriver-bits/driver-bits/t-star-plus-driver-bit-t-50-35mm-single/p/4524711) | $14.73 | Seen 11 December |
+| Drill for SPAX's pilot holes, 6 mm and at least 150 mm deep | [SPAX Boundary Joist Drill Bit 6 x 250mm HSS-G](https://www.placemakers.co.nz/online/fastenings-general-hardware/fastenings/wood-screws/washer-head/boundary-joist-drill-bit-6-x-250mm-hss-g/p/4524825) | $127.67 | Bunnings had no 6 mm wood bit that long. Seen 11 December |
 | Pilot drill bits | [Frost 13 Piece Metric HSS Drill Bit Set](https://www.bunnings.co.nz/frost-drill-bit-set-13-pc-metric-hss-92256_p0138452) | $19.73 |  |
 | Countersink | [Ryobi 4-Piece Countersink Drill Bit Set](https://www.bunnings.co.nz/ryobi-4-piece-countersink-drill-bit-set_p0525187) | $12.99 |  |
 

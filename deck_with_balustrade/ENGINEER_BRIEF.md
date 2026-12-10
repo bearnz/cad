@@ -77,7 +77,8 @@ nogs. That sheet is for new decks, not for adding to an existing one.
 | Long-edge joist | 190x45 SG8 H3.2, 5245 long | Outside the existing boundary joist, across the joist ends. It moves the deck's edge out 45 mm; a 45x30 filler strip covers it, level with the decking |
 | Short-edge joist | 190x45 SG8 H3.2, 2910 long | Inside the existing edge joist, between it and the first joist |
 | Nogs | 190x45, 310 long, 5 of them | From the short edge's new joist to the first joist, at 400 centres (a placeholder) |
-| Screws | SPAX 10x200, 48 of them | Two through both plies into the end of each of the 13 joists it crosses and of the short edge's new joist, and into each nog; and two into each nog from the far side of the first joist. Each 20 from the top and bottom of the new joist, angled 15° towards its middle |
+| Screws | SPAX 10x200 A4 (316 stainless) countersunk, fully threaded, 48 of them, as the sheet lists | Two through both plies into the end of each of the 13 joists it crosses and of the short edge's new joist, and into each nog; and two into each nog from the far side of the first joist. Each 20 from the top and bottom of the new joist, angled 15° towards its middle, in 6 mm pilot holes at least 150 deep |
+| Clamp screws | SPAX 180 Delta-Seal washer head, temporary | One into the middle of each joist end and two into each nog to pull the plies together while the A4 screws go in, then taken out, as the sheet describes |
 
 The new joists' tops are level with the old joists', so their bottoms sit 5 mm
 higher (190 against 195).
@@ -108,8 +109,6 @@ Most important first.
    haven't read. Does the layout need to change?
 6. **The short edge's nogs:** their spacing (400 is a placeholder) and fixing.
 7. **Hardware,** all of it to be stainless in treated timber (4.2.7):
-   - SPAX Delta-Seal washer-head 10x200 screws are coated, not stainless. Are
-     they acceptable here, or should the stainless (A4) ones be used?
    - The only stainless 50x50x3 square washers found are for M16, so their
      hole is loose on an M12 bolt. Galvanised M12 ones fit. Which?
    - The posts available are 88x88, not 90x90. That puts the corner posts'

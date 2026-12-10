@@ -103,13 +103,21 @@ FIXINGS = {
     },
     "spax": {
         "retailer": "PlaceMakers",
-        "product": "SPAX Delta-Seal Washer Head Screw 10 x 200mm",
+        "product": "SPAX A4/316 Countersunk Screw 10 x 200mm Full Thread Single Sell",
         "url": f"{PLACEMAKERS}/online/fastenings-general-hardware/fastenings/wood-screws/washer-head/"
-               "delta-seal-washer-head-screw-10-x-200mm/p/4524646",
-        "pack": 25, "price": 156.92,
-        "others": "PlaceMakers singles $7.04 each; SPAX A4/316 stainless 10 x 200 countersunk $18.55 each. "
-                  "Mitre 10 sells SPAX washer heads too.",
-        "note": "T50 drive. Coated, not stainless: ask SPAX which screw their sheet means.",
+               "a4316-countersunk-screw-10-x-200mm-full-thread-single-sell/p/4525331",
+        "pack": 1, "price": 18.55,
+        "others": "PlaceMakers box $909.35, quantity not shown.",
+        "note": "SPAX part 1208001002000, the screw sheet No. 4 lists. T50 drive. Price seen 11 December 2026.",
+    },
+    "clamp": {
+        "retailer": "Mitre 10",
+        "product": "SPAX Timber Construction Washer Head Screws D: 10mm, L: 180mm (Delta-Seal)",
+        "url": f"{MITRE10}/shop/spax-timber-construction-washer-head-screws-d-10mm-l-180mm/p/341757",
+        "pack": 25, "price": 106.00,
+        "others": "PlaceMakers $143.76 a box of the same screw.",
+        "note": "Temporary: sheet No. 4 clamps the plies with one while the A4 screws go in, then takes "
+                "it out. Each can be reused a couple of times. Price seen 11 December 2026.",
     },
     "nail100": {
         "retailer": "PlaceMakers",
@@ -169,8 +177,11 @@ TOOLS = [
          "url": f"{BUNNINGS}/empire-post-and-pipe-level_p5663817", "price": 14.99},
         {"tool": "String line", "product": "Trojan 100m Brickline Pink",
          "url": f"{BUNNINGS}/trojan-100m-brickline-pink_p0777815", "price": 10.98},
-        {"tool": "Sliding bevel, for SPAX's 15 degrees", "product": "Trojan 250mm Sliding Bevel",
-         "url": f"{BUNNINGS}/trojan-250mm-sliding-bevel_p0913298", "price": 19.98, "others": "Craftright 190mm $5.48"},
+        {"tool": "Guide for SPAX's 15 degree pilot holes", "product": "SPAX Boundary Joist Pre-Drill Guide 15 Degree",
+         "url": f"{PLACEMAKERS}/online/fastenings-general-hardware/fastenings/wood-screws/washer-head/"
+                "boundary-joist-pre-drill-guide-15-degree/p/4524824", "price": 131.23,
+         "others": "Sheet No. 4 says to use it. By hand instead: Bunnings Trojan 250mm sliding bevel $19.98. "
+                   "Seen 11 December"},
         {"tool": "Spacer block for the paling gaps", "product": "An offcut, cut to 90 mm", "url": None, "price": 0},
     ]),
     ("Cutting", [
@@ -198,8 +209,14 @@ TOOLS = [
         {"tool": "Auger bit for the M12 bolts", "product": "Diablo 13 x 445mm Auger Bit",
          "url": f"{BUNNINGS}/diablo-13-x-445mm-auger-bit_p0356847", "price": 54.87,
          "others": "Diablo 12 x 445mm $52.38; Sutton 500 x 13mm $83.34. Ask the engineer the hole size"},
-        {"tool": "T50 bit for the SPAX screws",
-         "product": "Not found on the four sites: ask where you buy the screws", "url": None, "price": None},
+        {"tool": "T50 bit for the SPAX screws", "product": "SPAX T-Star Plus Driver Bit T-50 35mm Single",
+         "url": f"{PLACEMAKERS}/online/tools/power-tool-accessories/screwdriver-bits/driver-bits/"
+                "t-star-plus-driver-bit-t-50-35mm-single/p/4524711", "price": 14.73, "others": "Seen 11 December"},
+        {"tool": "Drill for SPAX's pilot holes, 6 mm and at least 150 mm deep",
+         "product": "SPAX Boundary Joist Drill Bit 6 x 250mm HSS-G",
+         "url": f"{PLACEMAKERS}/online/fastenings-general-hardware/fastenings/wood-screws/washer-head/"
+                "boundary-joist-drill-bit-6-x-250mm-hss-g/p/4524825", "price": 127.67,
+         "others": "Bunnings had no 6 mm wood bit that long. Seen 11 December"},
         {"tool": "Pilot drill bits", "product": "Frost 13 Piece Metric HSS Drill Bit Set",
          "url": f"{BUNNINGS}/frost-drill-bit-set-13-pc-metric-hss-92256_p0138452", "price": 19.73},
         {"tool": "Countersink", "product": "Ryobi 4-Piece Countersink Drill Bit Set",

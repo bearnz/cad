@@ -48,7 +48,7 @@ higher.
 | Long-edge joist, 5245 mm | Outside the existing boundary joist, so the trim moves out 45 mm |
 | Short-edge joist, 2910 mm | Inside the existing edge joist |
 | 5 nogs, 310 mm | From the short edge's new joist to the next joist, at 400 mm centres (a placeholder) |
-| 48 SPAX 10x200 screws | Two through both plies into each joist end and nog, and two into each nog from the next joist: 20 mm from the joist's top and bottom, at 15 degrees |
+| 48 SPAX 10x200 A4 (316 stainless) countersunk, fully threaded screws | Two through both plies into each joist end and nog, and two into each nog from the next joist: 20 mm from the joist's top and bottom, at 15 degrees, in 6 mm pilot holes at least 150 mm deep. A temporary 180 mm Delta-Seal washer-head screw into each joist end and nog clamps the plies while they go in |
 | Filler strip, 45x30, 5245 mm | Over the new long-edge joist, level with the boards |
 
 Confirm with SPAX or an engineer before building, then set
