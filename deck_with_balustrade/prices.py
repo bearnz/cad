@@ -83,8 +83,8 @@ TIMBER = {
         "per_m": 22.69,
         "others": "Other hardwood decking at Mitre 10 needs a store for a price. PlaceMakers Mt Wellington: "
                   "kwila 90 x 19mm $10.28/m, and other hardwoods 19 to 22 mm thick.",
-        "note": "Size not listed. Most hardwood decking is 19 mm thick, and the deck's boards are "
-                "about 30: measure them, and match the species.",
+        "note": "Size not listed. The deck's boards measure 30 mm thick, and most hardwood decking "
+                "is 19: check this is 30, and match the species.",
     },
 }
 

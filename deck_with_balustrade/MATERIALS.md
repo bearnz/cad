@@ -10,13 +10,13 @@ The parts marked "waits on the engineer" change if they don't.
 
 ## Budget
 
-About **$2,845.28** for the materials, at the prices below, $2,241.97 of it for parts that wait on the engineer.
+About **$2,832.14** for the materials, at the prices below, $2,228.83 of it for parts that wait on the engineer.
 Prices checked on the retailers' websites from 6 to 11 December 2026: PlaceMakers' timber at
 its Mt Wellington (Auckland) store, the rest with no store chosen.
 Not in the total: screws for the corner block.
 
 With the tools in the [README](README.md#tools), $1,488.64 if you own none of them, the approximate
-total is **about $4,300** ($4,333.92).
+total is **about $4,300** ($4,320.78).
 
 ## Timber
 
@@ -30,7 +30,7 @@ SG8, radiata pine treated H3.2; the palings may be SG6. See the
 | 140x45 | 1 x 1953 mm cap, 1 x 5318 mm cap | 1 x 5.4 m, 1 x 2.4 m | 7.8 | $128.54 |  |
 | 75x25 | 32 x 905 mm paling, 4 x 905 mm spare paling | 6 x 6.0 m | 36.0 | $126.00 |  |
 | 90x30 decking, cut down its length | 1 x 5245 mm filler strip | 1 x 5.4 m | 5.4 | $122.53 | Yes |
-| 190x45 | 1 x 2910 mm new joist, 1 x 5245 mm new joist, 5 x 310 mm nog | 1 x 6.0 m, 1 x 4.2 m | 10.2 | $223.28 | Yes |
+| 190x45 | 1 x 2910 mm new joist, 1 x 5245 mm new joist, 4 x 310 mm nog | 1 x 6.0 m, 1 x 3.6 m | 9.6 | $210.14 | Yes |
 
 Buying lengths assume stock from 2.4 to 6.0 m in 0.6 m steps, unless the option below
 is sold only in some lengths, a 3 mm saw cut, and 10 mm off each end of each length.
@@ -67,7 +67,7 @@ to trade account holders: ask a branch for an estimate.
 | 90x45 | [90 x 45mm SG8 H3.2 KD Treated Radiata Timber Framing](https://www.bunnings.co.nz/search/products?q=90%20x%2045mm%20SG8%20H3.2%20KD), Bunnings | $10.26/m | Mitre 10 $10.51/m (Radiata SG8 H3.2 Dry 100 x 50mm). PlaceMakers Mt Wellington $11.87/m, or $10.37/m wet. |  |
 | 140x45 | [140 x 45mm SG8 H3.2 KD Treated Radiata Timber Framing](https://www.bunnings.co.nz/140-x-45mm-sg8-h3-2-kd-treated-radiata-timber-framing-6m_p0616343), Bunnings | $16.48/m | Bunnings green (wet) $11.82/m, which shrinks as it dries. PlaceMakers Mt Wellington $19.38/m, or $13.77/m wet. |  |
 | 75x25 | [Radiata Rough Sawn Merch Grade Timber H3.2 CCA Treated 75 x 25mm](https://www.placemakers.co.nz/online/timber-plywood/non-structural-timber-all-grades/nst-merch-boxing-battens/nst-merch-treated-wet/radiata-rough-sawn-merch-grade-timber-h32-cca-treated-75-x-25mm/p/1354703), PlaceMakers | $3.50/m | None at Bunnings, and Mitre 10's search found none. | At PlaceMakers Mt Wellington, in stock, 11 December 2026. Non-structural merchant grade, sold wet, where MBIE allows SG6 at least: ask. |
-| 90x30 decking, cut down its length | [bbi Kwila Crown Profile Decking](https://www.mitre10.co.nz/shop/search?q=hardwood%20decking), Mitre 10 | $22.69/m | Other hardwood decking at Mitre 10 needs a store for a price. PlaceMakers Mt Wellington: kwila 90 x 19mm $10.28/m, and other hardwoods 19 to 22 mm thick. | Size not listed. Most hardwood decking is 19 mm thick, and the deck's boards are about 30: measure them, and match the species. |
+| 90x30 decking, cut down its length | [bbi Kwila Crown Profile Decking](https://www.mitre10.co.nz/shop/search?q=hardwood%20decking), Mitre 10 | $22.69/m | Other hardwood decking at Mitre 10 needs a store for a price. PlaceMakers Mt Wellington: kwila 90 x 19mm $10.28/m, and other hardwoods 19 to 22 mm thick. | Size not listed. The deck's boards measure 30 mm thick, and most hardwood decking is 19: check this is 30, and match the species. |
 | 190x45 | [190 x 45mm SG8 H3.2 KD Treated Radiata Timber Framing](https://www.bunnings.co.nz/190-x-45mm-sg8-h3-2-kd-treated-radiata-timber-framing-6m_p0616565), Bunnings | $21.89/m | Bunnings green 4.8 m $18.02/m. PlaceMakers Mt Wellington $27.72/m, or $18.39/m wet. |  |
 | M12 x 200 bolt | [Zenith M12 x 220mm 316 Stainless Steel Hex Head Bolt And Nut](https://www.bunnings.co.nz/zenith-m12-x-220mm-316-stainless-steel-hex-head-bolt-and-nut_p0244020), Bunnings | $7.82 each | Bunnings M12 x 1 m stainless threaded rod $20.27, and nuts $1.25 each. | 20 mm longer than needed. Comes with its nut. |
 | 50x50x3 square washer | [ECKO Square Washer SS Stainless Steel T316 grade M12 50mm](https://www.placemakers.co.nz/online/fastenings-general-hardware/fastenings/bolts-nut/square-washers/square-washer-ss-stainless-steel-t316-grade-m12-50mm-sold-as-per-each-washer/p/4500692), PlaceMakers | $4.14 each | Bunnings has stainless only in M16 (Zenith 50 x 50 x 3mm, $3.76), loose on an M12 bolt, and galvanised M12 at $0.82. | 50 x 3 mm, part WSQA4M12503-1. Price seen 11 December 2026. |

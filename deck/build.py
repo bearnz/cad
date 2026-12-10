@@ -42,17 +42,27 @@ DECK_HEIGHT = 960.0  # deck surface above the ground at the highest point
 # along the short edge. The only doubled timber is the bearer.
 JOIST_D, JOIST_T = 195.0, 45.0  # existing joists' depth and thickness, as measured (about 15 years old)
 EDGE_PLIES = 2  # joists side by side on the balustraded edges: one existing, one new
-DECKING_W, DECKING_T = 90.0, 30.0  # hardwood boards along X; thickness approximate, width a placeholder
-# Doubled bearer under the joists, running the deck's length: thickness, and how
-# far its near side is in from the existing long edge.
-BEARER_T, BEARER_IN = 95.0, 400.0
+DECKING_W, DECKING_T = 90.0, 30.0  # hardwood boards along X; thickness measured, width a placeholder
+# Doubled bearer under the joists, running the deck's length: thickness, how
+# far its near side is in from the existing long edge, and depth.
+BEARER_T, BEARER_IN, BEARER_D = 95.0, 400.0, 190.0
+# Piles under the bearer, square: the first PILE_FIRST from the outside of the
+# short edge, then PILE_GAP clear between each. Josh counted 4, so the last
+# one stops well short of the far end. Drawn centred under the bearer and
+# down to DECK_HEIGHT, though the ground isn't level.
+PILE, PILE_FIRST, PILE_GAP, PILES = 130.0, 560.0, 1190.0, 4
+# Blocking: one piece of joist across from the short edge joist to the first
+# joist, its near side 1450 mm in from the existing long edge. Its depth
+# isn't measured, so it's drawn as deep as the joists.
+BLOCKING_Y = JOIST_T + 1450.0  # near side, as y from the corner (the existing long edge is at y = JOIST_T)
 # Centre of each joist between the edge joists, as x from the corner. The side
 # nearest the corner is every 400 mm, give or take 10 mm.
 JOIST_CENTRES = [400.0 * i + JOIST_T / 2 for i in range(1, 15)]
 # Edge trim on the two balustraded edges: it stands 30 mm out from the outside
 # face of the outer joist and runs 90 mm down from the deck surface, in front
-# of the joist. Modelled as one solid piece per edge; what it's made of isn't
-# recorded, and neither is how far along each edge it goes (here, all of it).
+# of the joist, with no packing behind it. Nailed on, and it looks like the
+# decking timber. Modelled as one solid piece per edge; how far along each
+# edge it goes isn't recorded (here, all of it).
 TRIM_T, TRIM_H = 30.0, 90.0
 
 # --- Proposed strengthening (new timber and screws) ------------------------
@@ -65,15 +75,16 @@ SCREW_D, SCREW_LEN, SCREW_EDGE, SCREW_ANGLE = 10.0, 200.0, 20.0, 15.0
 NEW_D = 190.0
 # Placeholders: the long edge's new joist stops at the far side of the joist just
 # past the balustrade's end (the fence there may be in the way); nog spacing,
-# which SPAX doesn't label.
+# which SPAX doesn't label. The new short-edge joist goes where the blocking
+# meets the edge joist, so the blocking comes out, is cut 45 mm shorter and
+# goes back as one of the nogs, in place of the new nog that would be at 1600.
 NEW_LONG_END = JOIST_CENTRES[12] + JOIST_T / 2
-NOG_CENTRES = [400.0 * i for i in range(1, 6)]  # as y from the corner
+NOG_CENTRES = [400.0, 800.0, 1200.0, 2000.0]  # new nogs, as y from the corner
 STRENGTHENING_CONFIRMED = False  # True once SPAX or an engineer has agreed it
 
 # --- Not measured yet: placeholders ----------------------------------------
 MAX_JOIST_SPACING = 450.0
 DECKING_GAP = 4.0  # between boards
-BEARER_D = 190.0  # bearer depth
 
 OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "out")
 
@@ -110,6 +121,16 @@ def is_new(label):
     return label in NEW or label.startswith(("Nog", "Filler", "Screw"))
 
 
+def nogs():
+    """(label, y centre) of each nog: the new ones and the refitted blocking."""
+    return [(f"Nog{i}", y) for i, y in enumerate(NOG_CENTRES)] + [("Blocking", BLOCKING_Y + JOIST_T / 2)]
+
+
+def blocking(x0):
+    """The blocking, from x0 to the first joist."""
+    return box(x0, joist_centres()[0] - JOIST_T / 2, BLOCKING_Y, BLOCKING_Y + JOIST_T, JOIST_BOTTOM, JOIST_TOP)
+
+
 def framing():
     """Joists as a list of (label, shape). The boundary joists run the full
     length; the edge joists and joists fit between them."""
@@ -128,6 +149,11 @@ def framing():
     parts.append(("FarEdge_Joist", box(LENGTH - JOIST_T, LENGTH, y_in, y_out, JOIST_BOTTOM, JOIST_TOP)))
     bearer = JOIST_T + BEARER_IN  # the existing long edge is at y = JOIST_T
     parts.append(("Bearer", box(0, LENGTH, bearer, bearer + BEARER_T, JOIST_BOTTOM - BEARER_D, JOIST_BOTTOM)))
+    mid = bearer + BEARER_T / 2
+    for i in range(PILES):
+        x = PILE_FIRST + i * (PILE + PILE_GAP)
+        parts.append((f"Pile{i}", box(x, x + PILE, mid - PILE / 2, mid + PILE / 2, -DECK_HEIGHT, JOIST_BOTTOM - BEARER_D)))
+    parts.append(("Blocking", blocking(EDGE_T)))
     for i, c in enumerate(joist_centres()):
         parts.append((f"Joist{i}", box(c - JOIST_T / 2, c + JOIST_T / 2, y_in, y_out, JOIST_BOTTOM, JOIST_TOP)))
     return parts
@@ -150,9 +176,9 @@ def screws():
     for name, c in ends:
         parts += [(f"Screw_{name}_{h}", screw(c, 0, z, 0, 1, up)) for h, z, up in heights]
     back = joist_centres()[0] + JOIST_T / 2
-    for i, y in enumerate(NOG_CENTRES):
-        parts += [(f"Screw_Nog{i}_Front{h}", screw(0, y, z, 1, 0, up)) for h, z, up in heights]
-        parts += [(f"Screw_Nog{i}_Back{h}", screw(back, y, z, -1, 0, up)) for h, z, up in heights]
+    for name, y in nogs():
+        parts += [(f"Screw_{name}_Front{h}", screw(0, y, z, 1, 0, up)) for h, z, up in heights]
+        parts += [(f"Screw_{name}_Back{h}", screw(back, y, z, -1, 0, up)) for h, z, up in heights]
     return parts
 
 
@@ -178,10 +204,11 @@ def trim():
 
 
 def existing_parts():
-    """The deck as it is now: nothing proposed, no screw holes, and the trim still
-    against the old long-edge joist."""
+    """The deck as it is now: nothing proposed, no screw holes, the blocking at
+    its full length, and the trim still against the old long-edge joist."""
     names = {"Boundary_Ply1": "Boundary_Joist", "Edge_Ply0": "Edge_Joist"}
-    parts = [(names.get(label, label), shape) for label, shape in framing() + decking() if not is_new(label)]
+    parts = [(names.get(label, label), blocking(JOIST_T) if label == "Blocking" else shape)
+             for label, shape in framing() + decking() if not is_new(label)]
     return parts + [("Trim_Long", box(-TRIM_T, LENGTH, JOIST_T - TRIM_T, JOIST_T, -TRIM_H, 0)),
                     ("Trim_Short", box(-TRIM_T, 0, JOIST_T, WIDTH, -TRIM_H, 0))]
 
@@ -198,7 +225,7 @@ def drill(parts):
     ties = [s for label, s in parts if label.startswith("Screw")]
     drilled = []
     for label, shape in parts:
-        if label.startswith(("Boundary", "Edge", "Joist", "Nog")):
+        if label.startswith(("Boundary", "Edge", "Joist", "Nog", "Blocking")):
             hits = [s for s in ties if s.BoundBox.intersect(shape.BoundBox)]
             shape = shape.cut(hits) if hits else shape
         drilled.append((label, shape))
@@ -242,7 +269,7 @@ def cut_list(parts):
     old, new = f"{JOIST_D:.0f}x{JOIST_T:.0f}", f"{NEW_D:.0f}x{JOIST_T:.0f}"
     sections = {"Decking": f"{DECKING_W:.0f}x{DECKING_T:.0f}", "Trim": f"{TRIM_H:.0f}x{TRIM_T:.0f}",
                 "Filler": f"{JOIST_T:.0f}x{DECKING_T:.0f}", "Screw": f"10x{SCREW_LEN:.0f}", "Nog": new,
-                "Bearer": f"{BEARER_D:.0f}x{BEARER_T:.0f}"}
+                "Bearer": f"{BEARER_D:.0f}x{BEARER_T:.0f}", "Blocking": old, "Pile": f"{PILE:.0f}x{PILE:.0f}"}
     counts = {}
     for label, shape in parts:
         member = next((m for m in sections if label.startswith(m)), "Joist")
@@ -250,7 +277,8 @@ def cut_list(parts):
         if is_new(label):
             member = "New " + member.lower()
         bb = shape.BoundBox
-        key = (member, section, round(SCREW_LEN if "screw" in member else max(bb.XLength, bb.YLength)))
+        length = SCREW_LEN if "screw" in member else bb.ZLength if member == "Pile" else max(bb.XLength, bb.YLength)
+        key = (member, section, round(length))
         counts[key] = counts.get(key, 0) + 1
     return sorted((m, s, l, q) for (m, s, l), q in counts.items())
 
