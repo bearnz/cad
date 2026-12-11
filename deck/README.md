@@ -17,20 +17,20 @@ short edge along +Y, and z = 0 is the deck surface.
 | Joists | 195x45, running along the short edge | Measured. About 15 years old; probably 190x45 when new (Josh's view, not checked) |
 | Long edge (y = 45) | **Single** 45 mm **boundary joist**, across the joist ends | Checked; first reported doubled |
 | Short edge (x = 0) | **Single** 45 mm **edge joist**, parallel to the joists | Checked; first reported doubled |
-| Far edges | Single boundary and edge joists | Not checked |
+| Far edges | The far long side is fixed to the house; the far short edge is a single edge joist | Reported. How it's fixed to the house isn't recorded |
 | Decking | 90x30 hardwood, running along the long edge, flush with the outside of the existing framing | Thickness measured, 30 mm. Reported hardwood, species unknown; width and gap are placeholders |
 | Edge trim | Stands 30 mm out from the outer joist and runs 90 mm down from the deck surface, on both balustraded edges. Nailed on, with no packing behind it, and looks like the decking timber | Size and fixing seen; the length along each edge is assumed to be all of it |
 | Joist positions | The side nearest the corner is every 400 mm from the corner | Measured, give or take 10 mm |
 | Bearer | Doubled, 95 x 190 mm, under the joists along the long edge, its near side 400 mm in from that (existing) edge | Measured. Drawn as one solid piece the full length |
-| Piles | 4 under the bearer, 130 mm square. The first is 560 mm from the outside of the short edge, then 1190 mm clear between each, so the last ends 4650 mm along | Measured. Drawn centred under the bearer and down to 960 mm below the deck surface; the ground isn't modelled |
-| Blocking | One piece of joist, 45 mm thick, from the short edge joist to the first joist, its near side 1450 mm in from the existing long edge | Position measured. Its depth isn't: drawn as deep as the joists |
+| Piles | 5 under the bearer, 130 mm square. The first is 560 mm from the outside of the short edge, then 1190 mm clear between each (1320 mm centres), the last near the far end | Measured. Drawn centred under the bearer and down to 960 mm below the deck surface; the ground isn't modelled |
+| Blocking | A row along the deck's length, one piece of joist-sized timber in each bay between the joists, 15 in all, staggered: its near side is 1450 mm in from the existing long edge in the bay at the short edge, 1495 mm in the next, and so on alternately | Measured |
 
 The joist names follow MBIE's *Guidance on Barrier Design*, 1.2: a boundary
 joist runs across the outer ends of the joists, and an edge joist is the
 outermost joist, parallel to the others.
 
-The model leaves out any other bearers or support on the far side, the steps,
-and joins in the boards.
+The model leaves out how the far side is fixed to the house, the steps, and
+joins in the boards.
 None of them touch the balustrade fixings.
 
 ## Strengthening the edges (proposed, not confirmed)
@@ -50,7 +50,7 @@ higher.
 | Long-edge joist, 5245 mm | Outside the existing boundary joist, so the trim moves out 45 mm |
 | Short-edge joist, 2910 mm | Inside the existing edge joist |
 | 4 nogs, 310 mm | From the short edge's new joist to the next joist, at 400, 800, 1200 and 2000 mm from the corner (placeholders) |
-| Blocking, refitted | The new short-edge joist goes where the blocking meets the edge joist. Take the blocking out, cut it 45 mm shorter and screw it back as a nog, in place of a new one at 1600 |
+| Blocking, refitted | The new short-edge joist goes where the first piece of blocking meets the edge joist. Take that piece out, cut it 45 mm shorter and screw it back as a nog, in place of a new one at 1600. The rest of the row stays |
 | 48 SPAX 10x200 A4 (316 stainless) countersunk, fully threaded screws | Two through both plies into each joist end and nog (the blocking included), and two into each nog from the next joist: 20 mm from the joist's top and bottom, at 15 degrees, in 6 mm pilot holes at least 150 mm deep. A temporary 180 mm Delta-Seal washer-head screw into each joist end and nog clamps the plies while they go in |
 | Filler strip, 45x30, 5245 mm | Over the new long-edge joist, level with the boards |
 
@@ -90,12 +90,6 @@ and overlaps).
 
 ## To measure
 
-- **The piles**: whether there's one past the fourth, towards the far end.
-  The four counted stop 4650 mm along a 6000 mm bearer, leaving 1350 mm
-  unsupported. Also whether the 560 mm to the first pile is to its near side
-  or its centre.
-- **What holds up the far side** of the joists: another bearer, or a ledger
-  on the house.
-- **The blocking**: its depth, and whether the 1450 mm is from the joist face
-  or the outside of the trim (30 mm further out).
+- **The house side**: how the far side is fixed to the house (a ledger
+  bolted to it, or something else). The engineer may ask.
 - **The decking**: board width, the gap, and the species.
