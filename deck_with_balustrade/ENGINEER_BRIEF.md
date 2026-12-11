@@ -16,8 +16,8 @@ measured, reported (by the owner, not measured) or a placeholder.
 To fill in or attach. They're left out of this file because the repo is public.
 
 - Site address and the owner's contact details.
-- Photos of the framing behind both edges, the bearer and its piles, and the
-  joist ends on the long edge.
+- Photos of the framing behind both edges, the bearer and its piles, the
+  joist ends on the long edge, and how the far side is fixed to the house.
 - The model as STEP files: `out/deck_existing.step` (the deck as it is) and
   `out/deck_with_balustrade.step` (with the strengthening and balustrade),
   written by `deck/build.py` and `deck_with_balustrade/build.py`. Any CAD
@@ -122,7 +122,7 @@ Most important first.
    [balustrade README](../balustrade/README.md#rules-it-is-built-to) has a
    rough comparison. Since the barrier is voluntary, does the infill need to
    meet the B1 barrier loads, or is this acceptable as it is?
-9. **The corner.** Each cap runs about 179 mm past its corner post to the
+9. **The corner.** Each cap runs about 178 mm past its corner post to the
    mitre, carried by the block between the two posts. Is a screwed block
    enough, and with what screws?
 

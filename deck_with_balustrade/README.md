@@ -34,7 +34,8 @@ trim comes off and goes back over the new joist.
 With a double joist the bolts go through 184 mm: the post, two 45 mm plies and
 two washers. With a nut and two threads showing, that's **M12 x 200** bolts, 20
 of them. **Don't buy them yet**: the second joist isn't confirmed. The length is rounded up to 10 mm; check what the merchant stocks. Use Type 304
-stainless in treated timber (4.2.7, see the balustrade README).
+stainless or better in treated timber (4.2.7, see the balustrade README); the
+bolts priced are 316.
 
 The nut and inside washer need room on the deck side of the framing.
 
