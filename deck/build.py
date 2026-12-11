@@ -47,14 +47,15 @@ DECKING_W, DECKING_T = 90.0, 30.0  # hardwood boards along X; thickness measured
 # far its near side is in from the existing long edge, and depth.
 BEARER_T, BEARER_IN, BEARER_D = 95.0, 400.0, 190.0
 # Piles under the bearer, square: the first PILE_FIRST from the outside of the
-# short edge, then PILE_GAP clear between each. Josh counted 4, so the last
-# one stops well short of the far end. Drawn centred under the bearer and
-# down to DECK_HEIGHT, though the ground isn't level.
-PILE, PILE_FIRST, PILE_GAP, PILES = 130.0, 560.0, 1190.0, 4
-# Blocking: one piece of joist across from the short edge joist to the first
-# joist, its near side 1450 mm in from the existing long edge. Its depth
-# isn't measured, so it's drawn as deep as the joists.
-BLOCKING_Y = JOIST_T + 1450.0  # near side, as y from the corner (the existing long edge is at y = JOIST_T)
+# short edge, then PILE_GAP clear between each, the last near the far end.
+# Drawn centred under the bearer and down to DECK_HEIGHT, though the ground
+# isn't level.
+PILE, PILE_FIRST, PILE_GAP, PILES = 130.0, 560.0, 1190.0, 5
+# Blocking: a row along the deck's length, one piece of joist-sized timber in
+# each bay between the joists, staggered. Its near side is 1450 mm in from the
+# existing long edge in the bay at the short edge, 1495 mm in the next, and so
+# on alternately.
+BLOCKING_IN = (1450.0, 1495.0)
 # Centre of each joist between the edge joists, as x from the corner. The side
 # nearest the corner is every 400 mm, give or take 10 mm.
 JOIST_CENTRES = [400.0 * i + JOIST_T / 2 for i in range(1, 15)]
@@ -123,12 +124,19 @@ def is_new(label):
 
 def nogs():
     """(label, y centre) of each nog: the new ones and the refitted blocking."""
-    return [(f"Nog{i}", y) for i, y in enumerate(NOG_CENTRES)] + [("Blocking", BLOCKING_Y + JOIST_T / 2)]
+    return [(f"Nog{i}", y) for i, y in enumerate(NOG_CENTRES)] + [("Blocking0", JOIST_T + BLOCKING_IN[0] + JOIST_T / 2)]
 
 
 def blocking(x0):
-    """The blocking, from x0 to the first joist."""
-    return box(x0, joist_centres()[0] - JOIST_T / 2, BLOCKING_Y, BLOCKING_Y + JOIST_T, JOIST_BOTTOM, JOIST_TOP)
+    """The row of blocking as (label, shape), one piece per bay between the
+    joists, from the short edge to the far edge joist. The first piece starts
+    at x0: EDGE_T once it's refitted inside the new joist, JOIST_T as it is now."""
+    faces = [x0] + [f for c in joist_centres() for f in (c - JOIST_T / 2, c + JOIST_T / 2)] + [LENGTH - JOIST_T]
+    parts = []
+    for i, (a, b) in enumerate(zip(faces[::2], faces[1::2])):
+        y = JOIST_T + BLOCKING_IN[i % 2]  # the existing long edge is at y = JOIST_T
+        parts.append((f"Blocking{i}", box(a, b, y, y + JOIST_T, JOIST_BOTTOM, JOIST_TOP)))
+    return parts
 
 
 def framing():
@@ -145,6 +153,7 @@ def framing():
     for i, y in enumerate(NOG_CENTRES):
         parts.append((f"Nog{i}", box(EDGE_T, joist_centres()[0] - JOIST_T / 2, y - JOIST_T / 2, y + JOIST_T / 2,
                                      NEW_BOTTOM, JOIST_TOP)))
+    # The far long side is fixed to the house; how isn't recorded.
     parts.append(("FarBoundary_Joist", box(0, LENGTH, y_out, WIDTH, JOIST_BOTTOM, JOIST_TOP)))
     parts.append(("FarEdge_Joist", box(LENGTH - JOIST_T, LENGTH, y_in, y_out, JOIST_BOTTOM, JOIST_TOP)))
     bearer = JOIST_T + BEARER_IN  # the existing long edge is at y = JOIST_T
@@ -153,7 +162,7 @@ def framing():
     for i in range(PILES):
         x = PILE_FIRST + i * (PILE + PILE_GAP)
         parts.append((f"Pile{i}", box(x, x + PILE, mid - PILE / 2, mid + PILE / 2, -DECK_HEIGHT, JOIST_BOTTOM - BEARER_D)))
-    parts.append(("Blocking", blocking(EDGE_T)))
+    parts += blocking(EDGE_T)
     for i, c in enumerate(joist_centres()):
         parts.append((f"Joist{i}", box(c - JOIST_T / 2, c + JOIST_T / 2, y_in, y_out, JOIST_BOTTOM, JOIST_TOP)))
     return parts
@@ -207,7 +216,7 @@ def existing_parts():
     """The deck as it is now: nothing proposed, no screw holes, the blocking at
     its full length, and the trim still against the old long-edge joist."""
     names = {"Boundary_Ply1": "Boundary_Joist", "Edge_Ply0": "Edge_Joist"}
-    parts = [(names.get(label, label), blocking(JOIST_T) if label == "Blocking" else shape)
+    parts = [(names.get(label, label), blocking(JOIST_T)[0][1] if label == "Blocking0" else shape)
              for label, shape in framing() + decking() if not is_new(label)]
     return parts + [("Trim_Long", box(-TRIM_T, LENGTH, JOIST_T - TRIM_T, JOIST_T, -TRIM_H, 0)),
                     ("Trim_Short", box(-TRIM_T, 0, JOIST_T, WIDTH, -TRIM_H, 0))]
