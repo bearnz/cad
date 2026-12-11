@@ -60,11 +60,12 @@ About 15 years old (reported). Consent and design records for it aren't known.
 | Joists | 195x45, at 400 centres from the corner, running across the deck (parallel to the short edge) | Measured, give or take 10 mm. Grade and treatment unknown |
 | Long edge | A **single** 45 mm boundary joist across the joist ends | Measured |
 | Short edge | A **single** 45 mm edge joist, parallel to the joists | Measured |
-| Bearer | Doubled, 95 thick, along the long edge under the joists. Its near side is 400 in from the outside of the long edge, so the joists run about 400 past it to the boundary joist | Measured, except its depth (190 is a placeholder) |
-| Other bearers and piles | Not recorded | |
-| Blocking or nogs behind the short edge | None modelled | Not checked |
-| Decking | Hardwood, about 30 thick, running along the long edge | Reported |
-| Edge trim | 30 thick, 90 deep, on the outside of both edges | Measured. Cut away at each post so the post bears on the joist |
+| Bearer | Doubled, 95x190, along the long edge under the joists. Its near side is 400 in from the outside of the long edge, so the joists run about 400 past it to the boundary joist | Measured |
+| Piles under the bearer | 4, 130 square. The first is 560 from the short edge, then 1190 clear between each (1320 centres), so the last ends 4650 along the 6000 bearer | Measured. Whether there's another towards the far end isn't checked |
+| Other bearers, or support for the far side | Not recorded | |
+| Blocking behind the short edge | One piece of joist from the edge joist to the first joist, its near side 1450 in from the long edge | Position measured; depth not measured |
+| Decking | Hardwood, 30 thick, running along the long edge | Thickness measured; species unknown |
+| Edge trim | 30 thick, 90 deep, on the outside of both edges, nailed, with no packing behind it | Measured. Cut away at each post so the post bears on the joist |
 
 ## The proposed strengthening
 
@@ -77,7 +78,8 @@ nogs. That sheet is for new decks, not for adding to an existing one.
 |---|---|---|
 | Long-edge joist | 190x45 SG8 H3.2, 5245 long | Outside the existing boundary joist, across the joist ends. It moves the deck's edge out 45 mm; a 45x30 filler strip covers it, level with the decking |
 | Short-edge joist | 190x45 SG8 H3.2, 2910 long | Inside the existing edge joist, between it and the first joist |
-| Nogs | 190x45, 310 long, 5 of them | From the short edge's new joist to the first joist, at 400 centres (a placeholder) |
+| Nogs | 190x45, 310 long, 4 of them | From the short edge's new joist to the first joist, at 400, 800, 1200 and 2000 from the corner (placeholders) |
+| Existing blocking | Refitted | The new short-edge joist goes where the blocking meets the edge joist, so the blocking comes out, is cut 45 shorter, and goes back as a nog at 1517 (its centre), screwed like the others |
 | Screws | SPAX 10x200 A4 (316 stainless) countersunk, fully threaded, 48 of them, as the sheet lists | Two through both plies into the end of each of the 13 joists it crosses and of the short edge's new joist, and into each nog; and two into each nog from the far side of the first joist. Each 20 from the top and bottom of the new joist, angled 15° towards its middle, in 6 mm pilot holes at least 150 deep |
 | Clamp screws | SPAX 180 Delta-Seal washer head, temporary | One into the middle of each joist end and two into each nog to pull the plies together while the A4 screws go in, then taken out, as the sheet describes |
 
@@ -98,8 +100,9 @@ Most important first.
 3. **The existing deck.** 4.2.7 assumes a deck built to NZS 3604:2011
    clause 7.4. This one's design and consent aren't known, and its joists are
    195x45 of unknown grade at 400 ± 10 mm centres. SPAX's sheet lists 190 or
-   240 deep, SG8, at 400 at most. Is anything else needed to rely on it, such
-   as measuring the bearers and piles?
+   240 deep, SG8, at 400 at most. Is anything else needed to rely on it? The
+   bearer and its piles are measured (above); nothing is recorded yet for the
+   far side.
 4. **Bolts or screws for the posts.** The model uses MBIE's two M12 bolts per
    post. SPAX's sheet fixes each post with four 10x200 screws instead. Which
    should be used? If bolts, what hole size?
@@ -108,7 +111,8 @@ Most important first.
    post's bolts are placed where their nuts clear the joist ends behind.
    4.2.7.2 says to position posts as in NZS 3604 Figure 7.10(c), which we
    haven't read. Does the layout need to change?
-6. **The short edge's nogs:** their spacing (400 is a placeholder) and fixing.
+6. **The short edge's nogs:** their spacing (placeholders) and fixing, and
+   whether the existing blocking can be refitted as one of them.
 7. **Post size.** 4.2.7 has 90x90 posts, but SG8 posts are sold 88x88, so the
    design uses 88x88. The corner posts' bolts end up 35 mm (long edge) and
    32 mm (short edge) from the post's side. Acceptable?

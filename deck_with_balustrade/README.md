@@ -14,9 +14,8 @@ Figure 4.8:
   head and the nut. Heads and nuts aren't countersunk.
 - One bolt is 25 mm below the top of the joist and the other 25 mm above its
   bottom. On the new 190 mm joists, under 30 mm decking, that puts them 55 mm and
-  195 mm below the deck surface, 140 mm apart. The decking thickness is
-  approximate, so mark the bolts from the top of the joist, not the deck
-  surface.
+  195 mm below the deck surface, 140 mm apart. Mark them from the top of the
+  joist, not the deck surface, which may not be level.
 - The post's bottom is flush with the bottom of the new joist. On the short
   edge the post sits against the old joist, which measures 5 mm deeper.
 - The deck under it follows NZS 3604:2011 section 7.4, and the post is
@@ -110,9 +109,9 @@ screws per post instead, which isn't modelled. Ask which to use.
 
 ## Cost
 
-Approximate total: **about $4,300** ($4,333.92), if you buy every tool below.
+Approximate total: **about $4,300** ($4,320.78), if you buy every tool below.
 
-- Materials: $2,845.28, itemised in [MATERIALS.md](MATERIALS.md).
+- Materials: $2,832.14, itemised in [MATERIALS.md](MATERIALS.md).
 - Tools: $1,488.64, below. Leave out the ones you already own.
 
 Prices from the retailers' websites from 6 to 11 December 2026: PlaceMakers' timber at
