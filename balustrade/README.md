@@ -138,7 +138,7 @@ and not a design check:
 - **The steps.** The 1.2 m opening at the top of the steps is outside this
   model. For toddlers, consider a gate there. The Building Code (clause D1)
   requires handrails on stairs.
-- **Fixing the corner block.** Each cap runs about 179 mm past the face of
+- **Fixing the corner block.** Each cap runs about 178 mm past the face of
   its corner post to the mitre, and the block is what carries that. Screw the
   block to both corner posts and up into both caps, either side of the mitre.
   Keep the screws clear of the mitre faces so they don't split the points.

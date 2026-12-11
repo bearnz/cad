@@ -38,7 +38,7 @@ The cap lengths are to the long point of the mitre. Spares: 1 post, 4 palings.
 
 ## Fixings
 
-Type 304 stainless throughout, as MBIE 4.2.7 says for treated timber.
+Stainless, at least Type 304 as MBIE 4.2.7 says for treated timber. Most of what's priced is 316 (A4), and the trim and filler screws are 304. The Delta-Seal clamp screws are coated, not stainless, and come out again.
 
 | Item | Quantity | For | Buy | Cost | Waits on the engineer |
 |---|---|---|---|---|---|
