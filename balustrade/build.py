@@ -27,7 +27,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from save_model import save
 
 # --- Deck (measured) -------------------------------------------------------
-LONG_RUN = 5204.0  # balustrade length along the long edge, from the corner
+# Balustrade length along the long edge, from the corner to the fence. Taken to be
+# to the cover board on the fence's end post, not the post: to confirm on site.
+LONG_RUN = 5204.0
 SHORT_RUN = 1839.0  # along the short edge, from the corner to the steps: 1794 measured, plus the new 45 mm joist (deck/build.py)
 DECK_HEIGHT = 960.0  # deck surface above ground at the highest point
 
