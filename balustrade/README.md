@@ -4,7 +4,8 @@ Timber balustrade along two edges of the deck (about 6 m x 3 m). The two runs
 meet at a right-angled outside corner:
 
 - **Long edge:** 5.204 m from the corner. The other 0.8 m of that edge already
-  has a fence.
+  has a fence, bolted to the deck. The run is taken to end at the cover board on
+  the fence's end post, which is to be confirmed on site.
 - **Short edge:** 1.839 m from the corner (1.794 m measured, plus 45 mm for the
   proposed new joist on the long edge), ending at the steps, which fill the
   other 1.2 m of that side and are already built.
@@ -131,6 +132,11 @@ and not a design check:
   joist on a deck built to NZS 3604 clause 7.4. **Both balustraded edges are a
   single joist.** A second one is modelled but not confirmed: see
   [deck](../deck/).
+- **Where it meets the fence.** The last post finishes against the fence's cover
+  board, so there's no opening, if the run was measured to the board. The posts
+  and cap stand further out than the fence: by estimate about 40 mm and 65 mm.
+  Check the cap clears the gate and its latch. Whether to tie the two together
+  is a question for the engineer. The fence is modelled in [deck](../deck/).
 - **Paling fixings.** 4.2.7's 3 × 60x3.15 nails per rail are sized for a 125 mm
   board. A 75 mm board has less room before it splits, so pre-drill, or use
   stainless screws. Fixings are more likely to fail than the timber. Check the

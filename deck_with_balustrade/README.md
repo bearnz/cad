@@ -42,7 +42,8 @@ The nut and inside washer need room on the deck side of the framing.
 - **Short edge:** the edge joist runs parallel to the joists, so behind it is
   open.
 - **Long edge:** the boundary joist has the joist ends butting into it, and a
-  nut can't go where a joist end is.
+  nut can't go where a joist end is. The proposed end block goes behind the last
+  post, just clear of its nuts.
 
 For each post, the build looks for the bolt position nearest the middle of
 the post that leaves the hardware at least 2 mm clear of other framing and
@@ -60,8 +61,10 @@ From the repo root:
 Writes `out/deck_with_balustrade.FCStd`, `.step` and `_fixings.csv`, the last
 with each post's bolt position and trim cut. It prints the same table and the checks: the
 runs fit the deck, the posts are flush with the joist bottom and bear on the
-framing, the trim clears the posts, every post has a bolt position, the bolts clear the joists, and
-nothing else overlaps.
+framing, every long-edge post is near one of the new joist's fixings, the last
+post leaves no opening over 100 mm to the fence, the trim clears the posts,
+every post has a bolt position, the bolts clear the joists, and nothing else
+overlaps.
 
 It also writes [MATERIALS.md](MATERIALS.md): the new timber in buying
 lengths, and the fixings, worked out from both designs' cut lists, with an
@@ -81,7 +84,13 @@ doesn't fail the build, so **a passing build isn't a go-ahead to build**.
 [ENGINEER_BRIEF.md](ENGINEER_BRIEF.md) sets out the questions for whoever
 confirms it.
 
-**Everything fits.** All ten posts have a bolt position. Eight are at the post's
+**The fence isn't measured.** It's bolted to the long edge where the new joist
+would have carried on, so the joist now stops short of it, with an end block
+behind the last post. The fence's position is estimated from photos, so "Fence
+measured" prints TODO until `FENCE_MEASURED` is set in `deck/build.py`. See
+[what to measure](../deck/README.md#to-measure).
+
+**Everything fits,** with those estimates. All ten posts have a bolt position. Eight are at the post's
 centre. The two corner posts' bolts move 9 mm and 12 mm off-centre, away from
 the corner, because both runs' nuts meet in the inside corner of the framing.
 Moving every joist 10 mm either way, the accuracy of the measurements, still
@@ -110,9 +119,9 @@ screws per post instead, which isn't modelled. Ask which to use.
 
 ## Cost
 
-Approximate total: **about $4,300** ($4,320.78), if you buy every tool below.
+Approximate total: **about $4,300** ($4,333.92), if you buy every tool below.
 
-- Materials: $2,832.14, itemised in [MATERIALS.md](MATERIALS.md).
+- Materials: $2,845.28, itemised in [MATERIALS.md](MATERIALS.md).
 - Tools: $1,488.64, below. Leave out the ones you already own.
 
 Prices from the retailers' websites from 6 to 11 December 2026: PlaceMakers' timber at
